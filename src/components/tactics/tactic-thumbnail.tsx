@@ -12,13 +12,13 @@ export function TacticThumbnail({ board, className }: { board: Json; className?:
       <line x1={W / 2} y1="2" x2={W / 2} y2={H - 2} stroke="#e8f5e9" strokeWidth="1" />
       <circle cx={W / 2} cy={H / 2} r="7" fill="none" stroke="#e8f5e9" strokeWidth="1" />
       {b.zones.map((z) => (
-        <rect key={z.id} x={z.x * W} y={z.y * H} width={z.w * W} height={z.h * H} fill="#ffeb3b" opacity="0.3" />
+        <rect key={z.id} x={z.x * W} y={z.y * H} width={z.w * W} height={z.h * H} fill="#ffffff" opacity="0.25" />
       ))}
       {b.arrows.map((a) => (
         <line key={a.id} x1={a.from[0] * W} y1={a.from[1] * H} x2={a.to[0] * W} y2={a.to[1] * H} stroke="#fff" strokeWidth="1" strokeDasharray={a.style === "pass" ? "2 2" : undefined} />
       ))}
       {b.markers.map((m) => (
-        <circle key={m.id} cx={m.x * W} cy={m.y * H} r={m.kind === "ball" ? 2 : 3.5} fill={m.kind === "us" ? "#1e88e5" : m.kind === "them" ? "#e53935" : "#fff"} stroke="#fff" strokeWidth="0.6" />
+        <circle key={m.id} cx={m.x * W} cy={m.y * H} r={m.kind === "ball" ? 2 : 3.5} fill={m.kind === "us" ? "#ffffff" : m.kind === "them" ? "#1f2328" : "#fff"} stroke="#fff" strokeWidth="0.6" />
       ))}
     </svg>
   );

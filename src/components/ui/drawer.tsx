@@ -79,7 +79,7 @@ function DrawerContent({ className, children, ...props }: React.ComponentProps<t
         )}
         {...props}
       >
-        <div className="bg-muted mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full" />
+        <div className="bg-border mx-auto mt-3 h-1 w-10 shrink-0 rounded-full" />
         {children}
       </DrawerPrimitive.Content>
     </DrawerPortal>
@@ -102,7 +102,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function DrawerTitle({ className, ...props }: React.ComponentProps<typeof DrawerPrimitive.Title>) {
-  return <DrawerPrimitive.Title data-slot="drawer-title" className={cn("text-foreground text-lg font-semibold", className)} {...props} />;
+  return <DrawerPrimitive.Title data-slot="drawer-title" className={cn("text-foreground text-lg font-medium", className)} {...props} />;
 }
 
 function DrawerDescription({ className, ...props }: React.ComponentProps<typeof DrawerPrimitive.Description>) {

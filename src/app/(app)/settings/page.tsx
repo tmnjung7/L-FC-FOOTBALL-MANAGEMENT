@@ -28,9 +28,9 @@ export default async function SettingsPage() {
         {settings ? <SettingsForm s={settings} /> : <p className="text-muted-foreground text-sm">설정을 불러오지 못했습니다.</p>}
         <Card>
           <CardContent className="text-muted-foreground text-xs leading-relaxed">
-            <p className="text-foreground mb-1 font-semibold">계정 안내</p>
+            <p className="text-foreground mb-1 font-medium">계정 안내</p>
             <p>lfc1·lfc2 = 관리자(전부), lfc3 = 기록원(경기 기록만). 비밀번호 변경은 Supabase → Authentication → Users 에서.</p>
-            <p className="mt-1">AI 보고서: Vercel 환경변수 <code>ANTHROPIC_API_KEY</code> {process.env.ANTHROPIC_API_KEY ? "설정됨 ✔" : "미설정"}</p>
+            <p className="mt-1">AI 보고서: Vercel 환경변수 <code>ANTHROPIC_API_KEY</code> {process.env.ANTHROPIC_API_KEY ? "설정됨" : "미설정"}</p>
           </CardContent>
         </Card>
       </div>

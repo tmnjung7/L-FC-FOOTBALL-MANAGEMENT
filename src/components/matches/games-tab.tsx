@@ -28,10 +28,10 @@ export function GamesTab({ matchId, data, canScore, opponent = null }: Props) {
           {games.map(({ game, lineup, tactic_name }) => {
             const a = lineup.filter((l) => l.team === "A");
             const b = lineup.filter((l) => l.team === "B");
-            const names = (list: typeof lineup) => list.map((l) => (l.position === "GK" ? `🧤${l.name}` : l.name)).join(", ");
+            const names = (list: typeof lineup) => list.map((l) => (l.position === "GK" ? `${l.name}(GK)` : l.name)).join(", ");
             return (
               <li key={game.id}>
-                <Link href={`/matches/${matchId}/games/${game.id}`} className="bg-card hover:bg-accent flex items-center gap-3 rounded-xl border px-4 py-3 shadow-sm">
+                <Link href={`/matches/${matchId}/games/${game.id}`} className="bg-card hover:bg-accent flex items-center gap-3 rounded-xl border px-4 py-3 shadow-xs">
                   <div className="text-center">
                     <p className="text-muted-foreground text-xs">Q{game.game_number}</p>
                     <p className="text-2xl font-bold tabular-nums">
@@ -41,15 +41,15 @@ export function GamesTab({ matchId, data, canScore, opponent = null }: Props) {
                     </p>
                   </div>
                   <div className="min-w-0 flex-1 text-xs">
-                    <p className="truncate"><Badge variant="teamA" className="mr-1 h-4 px-1 text-[10px]">{opponent ? "우리" : "A"}</Badge>{names(a) || "미편성"}</p>
+                    <p className="truncate"><Badge variant="teamA" className="mr-1 h-4 px-1 text-[11px]">{opponent ? "우리" : "A"}</Badge>{names(a) || "미편성"}</p>
                     {opponent ? (
-                      <p className="mt-1 truncate"><Badge variant="teamB" className="mr-1 h-4 px-1 text-[10px]">상대</Badge>{opponent}</p>
+                      <p className="mt-1 truncate"><Badge variant="teamB" className="mr-1 h-4 px-1 text-[11px]">상대</Badge>{opponent}</p>
                     ) : (
-                      <p className="mt-1 truncate"><Badge variant="teamB" className="mr-1 h-4 px-1 text-[10px]">B</Badge>{names(b) || "미편성"}</p>
+                      <p className="mt-1 truncate"><Badge variant="teamB" className="mr-1 h-4 px-1 text-[11px]">B</Badge>{names(b) || "미편성"}</p>
                     )}
                     <p className="text-muted-foreground mt-1 flex items-center gap-2">
                       <span>{game.duration_min}분 · {lineup.length}명</span>
-                      {tactic_name && <span className="flex items-center gap-0.5"><ClipboardList className="size-3" />{tactic_name}</span>}
+                      {tactic_name && <span className="flex items-center gap-1"><ClipboardList className="size-3" />{tactic_name}</span>}
                     </p>
                   </div>
                   <span className="text-primary flex shrink-0 items-center text-xs font-medium">{canScore ? "기록" : "보기"}<ChevronRight className="size-4" /></span>

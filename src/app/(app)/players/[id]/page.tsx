@@ -36,9 +36,9 @@ function Stat({ label, value, sub }: { label: string; value: string | number; su
 
 const RESULT_LABEL = { W: "승", D: "무", L: "패" } as const;
 const RESULT_CLASS = {
-  W: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+  W: "bg-primary/10 text-primary",
   D: "bg-muted text-muted-foreground",
-  L: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300",
+  L: "bg-foreground/10 text-foreground",
 } as const;
 
 export default async function PlayerDetailPage({ params }: Props) {
@@ -98,7 +98,7 @@ export default async function PlayerDetailPage({ params }: Props) {
                   <Stat label="주 포지션" value={stats.main_position ? POSITION_LABEL[stats.main_position].split("(")[0] : "-"} />
                 </div>
                 {positions.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {positions.map(([pos, n]) => (
                       <Badge key={pos} variant="secondary">
                         {pos} {n}쿼터
@@ -156,11 +156,11 @@ export default async function PlayerDetailPage({ params }: Props) {
                         </td>
                         <td className="px-2 py-2 text-center">Q{g.game_number}</td>
                         <td className="px-2 py-2 text-center">
-                          <Badge variant={g.team === "A" ? "teamA" : "teamB"} className="h-5 px-1.5">{g.team}</Badge>
+                          <Badge variant={g.team === "A" ? "teamA" : "teamB"} className="px-2">{g.team}</Badge>
                         </td>
                         <td className="px-2 py-2 text-center tabular-nums whitespace-nowrap">{g.team_a_score} : {g.team_b_score}</td>
                         <td className="px-2 py-2 text-center">
-                          <span className={cn("inline-block rounded px-1.5 py-0.5 text-xs font-semibold", RESULT_CLASS[g.result])}>{RESULT_LABEL[g.result]}</span>
+                          <span className={cn("inline-block rounded px-2 py-1 text-xs font-medium", RESULT_CLASS[g.result])}>{RESULT_LABEL[g.result]}</span>
                         </td>
                         <td className={cn("px-2 py-2 text-center tabular-nums", g.goals > 0 && "font-bold")}>{g.goals || ""}</td>
                         <td className={cn("px-2 py-2 text-center tabular-nums", g.assists > 0 && "font-bold")}>{g.assists || ""}</td>

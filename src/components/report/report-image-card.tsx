@@ -1,6 +1,6 @@
 import type { ReportData } from "@/lib/report/build";
 
-const MEDAL = ["🥇", "🥈", "🥉"];
+const MEDAL = ["1", "2", "3"];
 
 /**
  * 공유용 세로 이미지 (1080px 폭, 글자 32px 이상). 화면 밖에 그려 두고 html-to-image 로 PNG 로 만든다.
@@ -9,11 +9,11 @@ const MEDAL = ["🥇", "🥈", "🥉"];
 export function ReportImageCard({ d }: { d: ReportData }) {
   const result = d.opponent ? (d.totalA > d.totalB ? "승리" : d.totalA === d.totalB ? "무승부" : "패배") : `A팀 ${d.winsA}승 ${d.draws}무 ${d.lossesA}패`;
   const S = {
-    wrap: { position: "fixed" as const, left: -20000, top: 0, width: 1080, padding: 64, background: "#ffffff", color: "#111827", fontFamily: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif", lineHeight: 1.4 },
+    wrap: { position: "fixed" as const, left: -20000, top: 0, width: 1080, padding: 64, background: "#ffffff", color: "#1f2328", fontFamily: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif", lineHeight: 1.4 },
     h1: { fontSize: 56, fontWeight: 900, margin: 0 },
     sub: { fontSize: 34, color: "#6b7280", margin: "8px 0 0" },
     score: { fontSize: 120, fontWeight: 900, margin: "36px 0 0", letterSpacing: -2 },
-    pill: { display: "inline-block", fontSize: 34, fontWeight: 700, background: "#16a34a", color: "#fff", borderRadius: 999, padding: "6px 24px", marginLeft: 16, verticalAlign: "middle" as const },
+    pill: { display: "inline-block", fontSize: 34, fontWeight: 700, background: "#15803d", color: "#fff", borderRadius: 999, padding: "6px 24px", marginLeft: 16, verticalAlign: "middle" as const },
     section: { marginTop: 40, borderTop: "3px solid #e5e7eb", paddingTop: 28 },
     h2: { fontSize: 36, fontWeight: 800, margin: "0 0 14px" },
     row: { display: "flex", justifyContent: "space-between", fontSize: 34, padding: "6px 0" },
@@ -23,14 +23,14 @@ export function ReportImageCard({ d }: { d: ReportData }) {
   };
   return (
     <div id="report-image-card" style={S.wrap} aria-hidden="true">
-      <p style={{ fontSize: 34, fontWeight: 700, color: "#16a34a", margin: 0 }}>⚽ {d.teamName} 경기 결과</p>
+      <p style={{ fontSize: 34, fontWeight: 700, color: "#15803d", margin: 0 }}>{d.teamName} 경기 결과</p>
       <h1 style={S.h1}>{d.ai?.headline ?? d.dateLabel}</h1>
       {d.ai?.headline && <p style={{ ...S.sub, marginTop: 4 }}>{d.dateLabel}</p>}
       <p style={S.sub}>{d.opponent ? `vs ${d.opponent}` : "자체전"} · {d.venue ?? "장소 미정"} · 참석 {d.attendeeCount}명{d.lateCount ? ` (지각 ${d.lateCount})` : ""}</p>
       {d.quarters.length > 0 && (
         <>
           <p style={S.score}>
-            <span style={{ color: "#1e88e5" }}>{d.totalA}</span> : <span style={{ color: "#e53935" }}>{d.totalB}</span>
+            <span style={{ color: "#15803d" }}>{d.totalA}</span> : <span style={{ color: "#1f2328" }}>{d.totalB}</span>
             <span style={S.pill}>{result}</span>
           </p>
           <div style={{ marginTop: 20 }}>
@@ -55,7 +55,7 @@ export function ReportImageCard({ d }: { d: ReportData }) {
 
       {d.mvp && (
         <div style={{ ...S.section, background: "#fffbeb", borderRadius: 20, border: "3px solid #fcd34d", padding: 28 }}>
-          <p style={{ fontSize: 32, color: "#92400e", margin: 0, fontWeight: 700 }}>🏆 오늘의 MVP</p>
+          <p style={{ fontSize: 32, color: "#1f2937", margin: 0, fontWeight: 700 }}>오늘의 MVP</p>
           <p style={{ fontSize: 60, fontWeight: 900, margin: "4px 0 0" }}>{d.mvp.name} <span style={{ fontSize: 32, fontWeight: 500, color: "#6b7280" }}>{d.mvp.byAdmin ? "대표 선정" : `${d.mvp.votes}표`}</span></p>
         </div>
       )}
@@ -68,10 +68,10 @@ export function ReportImageCard({ d }: { d: ReportData }) {
             return (
               <div key={p.name} style={{ margin: "10px 0" }}>
                 <p style={{ ...S.small, margin: 0, display: "flex", justifyContent: "space-between", gap: 16 }}>
-                  <b>{p.isMvp ? "🏆 " : ""}{p.name}</b>
+                  <b>{p.name}{p.isMvp ? " (MVP)" : ""}</b>
                   <span style={{ color: "#6b7280", whiteSpace: "nowrap" }}>{p.stats}</span>
                 </p>
-                {(c || p.note) && <p style={{ fontSize: 28, margin: "2px 0 0", color: c ? "#374151" : "#16a34a", lineHeight: 1.45 }}>{c ?? p.note}</p>}
+                {(c || p.note) && <p style={{ fontSize: 28, margin: "2px 0 0", color: c ? "#374151" : "#15803d", lineHeight: 1.45 }}>{c ?? p.note}</p>}
               </div>
             );
           })}

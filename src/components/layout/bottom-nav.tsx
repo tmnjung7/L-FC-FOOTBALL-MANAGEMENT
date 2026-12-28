@@ -17,7 +17,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="bg-background/95 supports-[backdrop-filter]:bg-background/80 fixed inset-x-0 bottom-0 z-50 border-t backdrop-blur"
+      className="bg-background fixed inset-x-0 bottom-0 z-50 border-t"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="mx-auto grid h-16 max-w-screen-md grid-cols-5">
@@ -30,11 +30,11 @@ export function BottomNav() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
+                  "flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Icon className="size-6" strokeWidth={active ? 2.5 : 2} />
+                <Icon className="size-6" strokeWidth={2} />
                 <span>{label}</span>
               </Link>
             </li>

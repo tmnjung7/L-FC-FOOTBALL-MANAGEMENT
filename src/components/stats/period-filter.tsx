@@ -42,14 +42,14 @@ export function PeriodFilter({ period, basePath = "/stats" }: { period: Period; 
           type="button"
           onClick={() => go({ period: p.key, from: null, to: null })}
           aria-pressed={period.key === p.key}
-          className={cn("h-10 shrink-0 rounded-full px-4 text-sm font-medium", period.key === p.key ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-accent")}
+          className={cn("h-10 shrink-0 rounded-full px-4 text-sm font-medium", period.key === p.key ? "bg-foreground text-background" : "bg-muted hover:bg-accent")}
         >
           {p.label}
         </button>
       ))}
       <Drawer>
         <DrawerTrigger asChild>
-          <button type="button" aria-pressed={period.key === "custom"} className={cn("h-10 shrink-0 rounded-full px-4 text-sm font-medium", period.key === "custom" ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-accent")}>
+          <button type="button" aria-pressed={period.key === "custom"} className={cn("h-10 shrink-0 rounded-full px-4 text-sm font-medium", period.key === "custom" ? "bg-foreground text-background" : "bg-muted hover:bg-accent")}>
             {period.key === "custom" ? period.label : "직접 선택"}
           </button>
         </DrawerTrigger>

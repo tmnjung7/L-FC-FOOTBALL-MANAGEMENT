@@ -47,7 +47,7 @@ export default async function MatchesPage() {
       />
       <div className="flex flex-col gap-6 py-4">
         <section>
-          <h2 className="text-muted-foreground mb-2 px-1 text-xs font-semibold">예정된 모임</h2>
+          <h2 className="text-muted-foreground mb-2 px-1 text-xs font-bold">예정된 모임</h2>
           {upcoming.length === 0 ? (
             <p className="text-muted-foreground bg-card rounded-xl border px-4 py-6 text-center text-sm">
               예정된 모임이 없습니다.{viewer.canScore ? " 오른쪽 위 '일정 등록'으로 한 달치를 한 번에 넣을 수 있습니다." : ""}
@@ -61,7 +61,7 @@ export default async function MatchesPage() {
           )}
         </section>
         <section>
-          <h2 className="text-muted-foreground mb-2 px-1 text-xs font-semibold">지난 모임</h2>
+          <h2 className="text-muted-foreground mb-2 px-1 text-xs font-bold">지난 모임</h2>
           {past.length === 0 ? (
             <p className="text-muted-foreground bg-card rounded-xl border px-4 py-6 text-center text-sm">아직 끝난 모임이 없습니다.</p>
           ) : (
@@ -72,7 +72,7 @@ export default async function MatchesPage() {
             </ul>
           )}
         </section>
-        {!viewer.user && <p className="text-muted-foreground text-center text-xs">일정 등록·기록 입력은 대표 계정 로그인 후 가능합니다.</p>}
+        {!viewer.user && <p className="text-muted-foreground text-center text-xs">일정 등록과 기록 입력은 대표만 할 수 있습니다.</p>}
       </div>
     </>
   );

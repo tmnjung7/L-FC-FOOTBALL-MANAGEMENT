@@ -61,7 +61,7 @@ export default async function RatePage({ params }: Props) {
           <>
             <Card>
               <CardContent className="text-sm">
-                <p><b>{me.name}</b>님으로 입력합니다. {iAttended ? "" : <span className="text-amber-600">(이 모임 참석자 명단에 없습니다. 그래도 입력은 됩니다)</span>}</p>
+                <p><b>{me.name}</b>님으로 입력합니다. {iAttended ? "" : <span className="text-muted-foreground">(이 모임 참석자 명단에 없습니다. 그래도 입력은 됩니다)</span>}</p>
                 <p className="text-muted-foreground mt-1 text-xs">
                   참석 {attendeeIds.length}명 중 {submitted?.length ?? 0}명이 피드백을 남겼습니다.
                   {match.status !== "done" ? " · 모임이 아직 '완료' 상태가 아닙니다." : hoursLeft > 0 ? ` · 마감까지 약 ${hoursLeft}시간` : " · 입력 기한이 지났습니다 (수정은 대표에게 문의)"}

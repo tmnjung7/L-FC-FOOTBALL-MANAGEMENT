@@ -57,26 +57,26 @@ export function AdminFeedbackForm({ matchId, targets, initialMvp, initialMemo }:
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="bg-card rounded-xl border p-3 shadow-sm">
-        <h3 className="mb-1 flex items-center gap-1.5 text-sm font-semibold"><Trophy className="size-4 text-amber-500" /> 오늘의 MVP</h3>
+      <section className="bg-card rounded-xl border p-3 shadow-xs">
+        <h3 className="mb-1 flex items-center gap-2 text-sm font-bold"><Trophy className="size-4 text-muted-foreground" /> 오늘의 MVP</h3>
         <div className="flex flex-wrap gap-2">
           {targets.map((t) => (
             <button key={t.id} type="button" onClick={() => setMvp(mvp === t.id ? null : t.id)} aria-pressed={mvp === t.id}
-              className={cn("h-11 rounded-full border px-4 text-sm font-medium", mvp === t.id ? "border-amber-500 bg-amber-400 text-black" : "bg-card hover:bg-accent")}>
-              {mvp === t.id ? "🏆 " : ""}{t.name}
+              className={cn("h-11 rounded-full border px-4 text-sm font-medium", mvp === t.id ? "border-foreground bg-foreground text-background" : "bg-card hover:bg-accent")}>
+              {t.name}
             </button>
           ))}
         </div>
       </section>
 
       <section className="flex flex-col gap-2">
-        <h3 className="px-1 text-sm font-semibold">참석자별 피드백 <span className="text-muted-foreground font-normal">{filled}/{targets.length}</span></h3>
+        <h3 className="px-1 text-sm font-bold">참석자별 피드백 <span className="text-muted-foreground font-normal">{filled}/{targets.length}</span></h3>
         {targets.map((t) => {
           const parts = split(notes[t.id] ?? "");
           return (
-            <div key={t.id} className="bg-card rounded-xl border p-3 shadow-sm">
+            <div key={t.id} className="bg-card rounded-xl border p-3 shadow-xs">
               <div className="mb-2 flex items-center justify-between">
-                <p className="font-semibold">{t.name}{mvp === t.id && " 🏆"}</p>
+                <p className="font-medium">{t.name}{mvp === t.id && <span className="text-primary"> · MVP</span>}</p>
                 <p className="text-muted-foreground text-xs">{t.quarters}Q · {t.goals}골 {t.assists}도움{t.gk ? ` · GK ${t.gk}Q` : ""}{t.late ? " · 지각" : ""}</p>
               </div>
               <div className="mb-2 flex flex-wrap gap-1">
@@ -93,12 +93,12 @@ export function AdminFeedbackForm({ matchId, targets, initialMvp, initialMemo }:
         })}
       </section>
 
-      <section className="bg-card rounded-xl border p-3 shadow-sm">
-        <h3 className="mb-2 text-sm font-semibold">경기 총평 <span className="text-muted-foreground font-normal">(선택, 500자)</span></h3>
+      <section className="bg-card rounded-xl border p-3 shadow-xs">
+        <h3 className="mb-2 text-sm font-bold">경기 총평 <span className="text-muted-foreground font-normal">(선택, 500자)</span></h3>
         <Textarea value={memo} onChange={(e) => setMemo(e.target.value.slice(0, 500))} placeholder="예: 전반 압박이 좋았고 후반 체력 저하. 다음 주는 세트피스 연습." className="min-h-24" />
       </section>
 
-      <div className="bg-background/95 sticky z-10 py-2 backdrop-blur" style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}>
+      <div className="bg-background sticky z-10 border-t py-2" style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}>
         <Button size="lg" className="h-14 w-full text-base" onClick={save} disabled={pending}><Save /> {pending ? "저장 중…" : "저장하고 보고서 보기"}</Button>
       </div>
     </div>

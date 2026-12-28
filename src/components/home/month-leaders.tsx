@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Crown, Star, Target, Zap } from "lucide-react";
+import { Star, Target, Zap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Leader, MonthLeaders as MonthLeadersData } from "@/lib/queries/home";
 
 function LeaderTile({ title, icon, leader, unit }: { title: string; icon: React.ReactNode; leader: Leader | null; unit: string }) {
   return (
-    <div className="bg-muted/60 flex min-w-0 flex-col gap-1 rounded-lg p-3">
+    <div className="flex min-w-0 flex-col gap-1 rounded-lg border p-3">
       <div className="text-muted-foreground flex items-center gap-1 text-xs">
         {icon}
         {title}
@@ -13,7 +13,7 @@ function LeaderTile({ title, icon, leader, unit }: { title: string; icon: React.
       {leader ? (
         <>
           <p className="truncate text-base font-bold">{leader.name}</p>
-          <p className="text-primary text-sm font-semibold">
+          <p className="text-primary text-sm font-medium">
             {leader.value}
             {unit}
             {leader.sub && <span className="text-muted-foreground ml-1 text-xs font-normal">{leader.sub}</span>}
@@ -30,8 +30,7 @@ export function MonthLeaders({ data }: { data: MonthLeadersData }) {
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between">
-        <CardTitle className="flex items-center gap-1.5 text-base">
-          <Crown className="size-4 text-amber-500" />
+        <CardTitle className="flex items-center gap-2 text-base">
           {data.label} 랭킹
         </CardTitle>
         <Link href="/stats" className="text-muted-foreground text-sm">통계 →</Link>

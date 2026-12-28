@@ -15,7 +15,7 @@ export function Placeholder({ planned }: Props) {
           <Construction className="text-muted-foreground size-7" />
         </div>
         <div>
-          <p className="text-lg font-semibold">준비 중입니다</p>
+          <p className="text-lg font-medium">준비 중입니다</p>
           <p className="text-muted-foreground mt-1 text-sm">
             다음 단계에서 아래 기능이 들어갑니다.
           </p>

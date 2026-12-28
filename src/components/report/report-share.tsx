@@ -66,9 +66,9 @@ export function ReportShare({ d, isAdmin, savedAt }: Props) {
   return (
     <div className="flex flex-col gap-2">
       <div className="grid grid-cols-3 gap-2">
-        <Button size="lg" onClick={copyText} className="h-14 flex-col gap-0.5 text-xs"><Copy className="size-5" /> 텍스트 복사</Button>
-        <Button size="lg" variant="outline" onClick={shareImage} disabled={busy} className="h-14 flex-col gap-0.5 text-xs"><ImageIcon className="size-5" /> {busy ? "만드는 중…" : "이미지 공유"}</Button>
-        <Button size="lg" variant="outline" onClick={copyLink} className="h-14 flex-col gap-0.5 text-xs"><Link2 className="size-5" /> 링크 복사</Button>
+        <Button size="lg" onClick={copyText} className="h-14 flex-col gap-1 text-xs"><Copy className="size-5" /> 텍스트 복사</Button>
+        <Button size="lg" variant="outline" onClick={shareImage} disabled={busy} className="h-14 flex-col gap-1 text-xs"><ImageIcon className="size-5" /> {busy ? "만드는 중…" : "이미지 공유"}</Button>
+        <Button size="lg" variant="outline" onClick={copyLink} className="h-14 flex-col gap-1 text-xs"><Link2 className="size-5" /> 링크 복사</Button>
       </div>
       {isAdmin && (
         <div className="flex items-center justify-between gap-2 text-xs">

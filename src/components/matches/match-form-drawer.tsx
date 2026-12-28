@@ -75,7 +75,7 @@ export function MatchFormDrawer({ match, trigger, defaultFormat = "6v6", default
             {!isEdit && dates.length > 0 && (
               <div className="flex flex-wrap gap-1">
                 {dates.map((d) => (
-                  <span key={d} className="bg-primary/10 text-primary rounded-md px-2 py-0.5 text-xs font-medium">
+                  <span key={d} className="bg-primary/10 text-primary rounded-md px-2 py-1 text-xs font-medium">
                     {formatDateShort(d)}
                   </span>
                 ))}

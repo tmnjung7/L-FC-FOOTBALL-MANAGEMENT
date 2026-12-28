@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, MapPin } from "lucide-react";
+import { ArrowLeft, Clock, MapPin, Pencil } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -83,12 +83,12 @@ export default async function MatchDetailPage({ params, searchParams }: Props) {
               recentOpponents={opponents}
               trigger={
                 <button type="button" className="inline-flex" aria-label="경기 유형 바꾸기">
-                  <Badge variant={match.opponent ? "teamB" : "secondary"} className="h-6 cursor-pointer">{match.opponent ? `vs ${match.opponent}` : "자체전"} ✎</Badge>
+                  <Badge variant={match.opponent ? "outline" : "secondary"} className="cursor-pointer">{match.opponent ? `vs ${match.opponent}` : "자체전"} <Pencil /></Badge>
                 </button>
               }
             />
           ) : (
-            <Badge variant={match.opponent ? "teamB" : "secondary"}>{match.opponent ? `vs ${match.opponent}` : "자체전"}</Badge>
+            <Badge variant={match.opponent ? "outline" : "secondary"}>{match.opponent ? `vs ${match.opponent}` : "자체전"}</Badge>
           )}
           {match.start_time && <span className="text-muted-foreground flex items-center gap-1 text-xs"><Clock className="size-3" />{formatTime(match.start_time)}</span>}
           {match.venue && <span className="text-muted-foreground flex items-center gap-1 text-xs"><MapPin className="size-3" />{match.venue}</span>}

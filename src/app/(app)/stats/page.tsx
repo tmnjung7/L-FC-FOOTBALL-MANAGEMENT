@@ -62,7 +62,7 @@ export default async function StatsPage({ searchParams }: Props) {
         <PeriodFilter period={period} />
         <nav className="bg-muted grid grid-cols-3 gap-1 rounded-lg p-1" aria-label="통계 보기">
           {TABS.map((t) => (
-            <Link key={t.key} href={qs({ tab: t.key })} scroll={false} aria-current={tab === t.key ? "page" : undefined} className={cn("flex h-10 items-center justify-center rounded-md text-sm font-medium", tab === t.key ? "bg-background shadow-sm" : "text-muted-foreground")}>
+            <Link key={t.key} href={qs({ tab: t.key })} scroll={false} aria-current={tab === t.key ? "page" : undefined} className={cn("flex h-10 items-center justify-center rounded-md text-sm font-medium", tab === t.key ? "bg-background shadow-xs" : "text-muted-foreground")}>
               {t.label}
             </Link>
           ))}

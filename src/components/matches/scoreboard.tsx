@@ -80,20 +80,20 @@ export function Scoreboard({ matchId, current, canScore, opponent = null }: Prop
   };
 
   return (
-    <div className="bg-card rounded-2xl border p-4 shadow-sm">
+    <div className="bg-card rounded-2xl border p-4 shadow-xs">
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <div className="text-center">
           <p className="text-team-a truncate text-xs font-bold">{labelA}</p>
-          <p className="text-team-a text-6xl font-black tabular-nums">{game.team_a_score}</p>
+          <p className="text-team-a text-6xl font-bold tabular-nums">{game.team_a_score}</p>
         </div>
         <div className="text-center">
           <p className="text-muted-foreground text-xs">Q{game.game_number}</p>
           <p className={cn("font-mono text-3xl font-bold tabular-nums", ended ? "text-destructive" : t.running ? "text-primary" : "")}>{fmt(remaining)}</p>
-          <p className="text-muted-foreground text-[10px]">{game.duration_min}분{t.running ? " · 진행 중" : ""}</p>
+          <p className="text-muted-foreground text-[11px]">{game.duration_min}분{t.running ? " · 진행 중" : ""}</p>
         </div>
         <div className="text-center">
           <p className="text-team-b truncate text-xs font-bold">{labelB}</p>
-          <p className="text-team-b text-6xl font-black tabular-nums">{game.team_b_score}</p>
+          <p className="text-team-b text-6xl font-bold tabular-nums">{game.team_b_score}</p>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ export function Scoreboard({ matchId, current, canScore, opponent = null }: Prop
               getMinute={getMinute}
               trigger={
                 <Button size="lg" className="bg-team-a hover:bg-team-a/90 h-16 w-full text-xl" disabled={current.lineup.length === 0}>
-                  <Target className="size-6" /> {opponent ? "득점!" : "A팀 골!"}
+                  <Target className="size-6" /> {opponent ? "득점" : "A팀 골"}
                 </Button>
               }
             />
@@ -142,14 +142,14 @@ export function Scoreboard({ matchId, current, canScore, opponent = null }: Prop
                 getMinute={getMinute}
                 trigger={
                   <Button size="lg" className="bg-team-b hover:bg-team-b/90 h-16 w-full text-xl" disabled={current.lineup.length === 0}>
-                    <Target className="size-6" /> B팀 골!
+                    <Target className="size-6" /> B팀 골
                   </Button>
                 }
               />
             )}
           </div>
           {current.lineup.length === 0 && <p className="text-muted-foreground mt-2 text-center text-xs">{opponent ? "득점 버튼은 출전 선수(①)를 먼저 정하면 켜집니다" : "골 버튼은 편성(①)을 먼저 하면 켜집니다"}</p>}
-          {ended && <p className="text-destructive mt-2 text-center text-sm font-semibold">쿼터 종료! 아래 &lsquo;다음 쿼터&rsquo;로 편성을 복사해 바로 시작하세요.</p>}
+          {ended && <p className="text-destructive mt-2 text-center text-sm font-medium">쿼터가 끝났습니다. 아래 &lsquo;다음 쿼터&rsquo;로 이어가세요.</p>}
         </>
       )}
     </div>

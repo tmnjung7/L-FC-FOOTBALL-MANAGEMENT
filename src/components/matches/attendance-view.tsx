@@ -6,31 +6,31 @@ import { cn } from "@/lib/utils";
 type Props = { match: MatchRow; players: PlayerRow[]; attendance: AttendanceRow[]; myPlayerId: string | null };
 
 const ORDER: AttendanceStatus[] = ["present", "late", "absent", "excused"];
-const DOT: Record<AttendanceStatus, string> = { present: "bg-emerald-500", late: "bg-amber-500", absent: "bg-red-500", excused: "bg-neutral-400" };
+const DOT: Record<AttendanceStatus, string> = { present: "bg-primary", late: "bg-foreground", absent: "bg-destructive", excused: "bg-neutral-400" };
 
 function Group({ title, dot, list, byId, myPlayerId, showLate }: { title: string; dot: string; list: PlayerRow[]; byId: Map<string, AttendanceRow>; myPlayerId: string | null; showLate?: boolean }) {
   if (list.length === 0) return null;
   const noted = list.filter((p) => byId.get(p.id)?.note);
   return (
-    <section className="bg-card rounded-xl border px-4 py-3 shadow-sm">
-      <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold">
+    <section className="bg-card rounded-xl border px-4 py-3 shadow-xs">
+      <h3 className="mb-2 flex items-center gap-2 text-sm font-bold">
         <span className={cn("size-2.5 rounded-full", dot)} />
         {title} {list.length}명
       </h3>
-      <ul className="flex flex-wrap gap-1.5">
+      <ul className="flex flex-wrap gap-2">
         {list.map((p) => {
           const a = byId.get(p.id);
           return (
             <li key={p.id} className={cn("bg-muted rounded-md px-2 py-1 text-sm", p.id === myPlayerId && "ring-primary ring-2")}>
               {p.name}
               {showLate && a?.late_minutes != null && <span className="text-muted-foreground ml-1 text-xs">{a.late_minutes}분</span>}
-              {a?.rsvp === "yes" && a?.status === "absent" && <span className="ml-1 text-xs text-red-600">노쇼</span>}
+              {a?.rsvp === "yes" && a?.status === "absent" && <span className="ml-1 text-destructive text-xs">노쇼</span>}
             </li>
           );
         })}
       </ul>
       {noted.length > 0 && (
-        <ul className="mt-2 space-y-0.5 text-xs">
+        <ul className="mt-2 space-y-1 text-xs">
           {noted.map((p) => (
             <li key={p.id}><span className="font-medium">{p.name}</span><span className="text-muted-foreground"> · {byId.get(p.id)!.note}</span></li>
           ))}

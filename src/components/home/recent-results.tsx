@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,13 +32,16 @@ export function RecentResults({ results }: { results: MatchSummaryRow[] }) {
                       {m.venue || "장소 미정"} · {m.attendee_count}명 · {m.game_count}쿼터
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-2">
                     {m.opponent ? (
                       <>
                         <span className="text-muted-foreground max-w-20 truncate text-xs">vs {m.opponent}</span>
-                        <Badge variant={m.team_a_goals > m.team_b_goals ? "success" : m.team_a_goals === m.team_b_goals ? "muted" : "destructive"}>
-                          {m.team_a_goals}:{m.team_b_goals} {m.team_a_goals > m.team_b_goals ? "승" : m.team_a_goals === m.team_b_goals ? "무" : "패"}
-                        </Badge>
+                        <span className="text-sm font-medium tabular-nums">
+                          {m.team_a_goals}:{m.team_b_goals}
+                          <span className={cn("ml-1", m.team_a_goals > m.team_b_goals ? "text-primary" : m.team_a_goals === m.team_b_goals ? "text-muted-foreground" : "text-foreground")}>
+                            {m.team_a_goals > m.team_b_goals ? "승" : m.team_a_goals === m.team_b_goals ? "무" : "패"}
+                          </span>
+                        </span>
                       </>
                     ) : (
                       <>

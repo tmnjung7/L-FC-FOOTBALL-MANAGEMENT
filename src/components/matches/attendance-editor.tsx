@@ -16,9 +16,9 @@ type Props = { matchId: string; players: PlayerRow[]; attendance: AttendanceRow[
 const ORDER: AttendanceStatus[] = ["present", "late", "absent", "excused"];
 const SHORT: Record<AttendanceStatus, string> = { present: "출석", late: "지각", absent: "결석", excused: "사전" };
 const STYLE: Record<AttendanceStatus, string> = {
-  present: "bg-emerald-500 text-white",
-  late: "bg-amber-500 text-white",
-  absent: "bg-red-500 text-white",
+  present: "bg-primary text-white",
+  late: "bg-foreground text-background",
+  absent: "bg-destructive text-white",
   excused: "bg-neutral-500 text-white",
 };
 
@@ -108,9 +108,9 @@ export function AttendanceEditor({ matchId, players, attendance, lateThreshold, 
   return (
     <div className="flex flex-col gap-3">
       {/* 요약 + 모드 전환 */}
-      <div className="bg-card flex flex-col gap-2 rounded-xl border px-3 py-2 shadow-sm">
+      <div className="bg-card flex flex-col gap-2 rounded-xl border px-3 py-2 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-2">
             <Vote className="size-4 text-primary" />
             투표 참석 <b>{voteYes}</b> · 불참 <b>{voteNo}</b> · 미응답 <b>{players.length - voteYes - voteNo}</b>
           </span>
@@ -122,18 +122,18 @@ export function AttendanceEditor({ matchId, players, attendance, lateThreshold, 
         </div>
         {showDay && (
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {dayCounts.map(([s, n]) => (
                 <span key={s} className="bg-muted rounded-md px-2 py-1">{ATTENDANCE_LABEL[s]} <b>{n}</b></span>
               ))}
-              {noShow > 0 && <span className="rounded-md bg-red-100 px-2 py-1 text-red-700">노쇼 <b>{noShow}</b></span>}
+              {noShow > 0 && <span className="bg-destructive/10 text-destructive rounded-md px-2 py-1">노쇼 <b>{noShow}</b></span>}
             </div>
             <Button type="button" variant="outline" size="sm" onClick={applyVote}>투표 참석자 전원 출석</Button>
           </div>
         )}
       </div>
 
-      <ul className="bg-card divide-y rounded-xl border shadow-sm">
+      <ul className="bg-card divide-y rounded-xl border shadow-xs">
         {players.map((p) => {
           const r = rows.get(p.id) ?? EMPTY_ROW;
           return (
@@ -141,10 +141,10 @@ export function AttendanceEditor({ matchId, players, attendance, lateThreshold, 
               <div className="flex items-center gap-2">
                 <span className={cn("min-w-0 flex-1 truncate font-medium", !p.is_active && "text-muted-foreground")}>
                   {p.name}
-                  {p.is_guest && <span className="ml-1 rounded bg-amber-100 px-1 text-[10px] text-amber-800">용병</span>}
+                  {p.is_guest && <span className="ml-1 rounded bg-muted px-1 text-[11px] text-muted-foreground">용병</span>}
                   {!p.is_active && !p.is_guest && <span className="ml-1 text-xs">(비활성)</span>}
                   {showDay && r.rsvp && (
-                    <span className={cn("ml-1.5 text-[10px] font-semibold", r.rsvp === "yes" ? "text-primary" : "text-muted-foreground")}>
+                    <span className={cn("ml-1.5 text-[11px] font-medium", r.rsvp === "yes" ? "text-primary" : "text-muted-foreground")}>
                       투표 {r.rsvp === "yes" ? "참석" : "불참"}
                     </span>
                   )}
@@ -166,7 +166,7 @@ export function AttendanceEditor({ matchId, players, attendance, lateThreshold, 
                         type="button"
                         aria-pressed={r.status === s}
                         onClick={() => toggleStatus(p.id, s)}
-                        className={cn("h-11 min-w-11 rounded-md px-1.5 text-xs font-semibold transition-colors", r.status === s ? STYLE[s] : "bg-muted text-muted-foreground hover:bg-accent")}
+                        className={cn("h-11 min-w-11 rounded-md px-2 text-xs font-medium transition-colors", r.status === s ? STYLE[s] : "bg-muted text-muted-foreground hover:bg-accent")}
                       >
                         {SHORT[s]}
                       </button>
@@ -178,7 +178,7 @@ export function AttendanceEditor({ matchId, players, attendance, lateThreshold, 
                       type="button"
                       aria-pressed={r.rsvp === "yes"}
                       onClick={() => toggleRsvp(p.id, "yes")}
-                      className={cn("h-11 min-w-16 rounded-md px-2 text-xs font-semibold transition-colors", r.rsvp === "yes" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-accent")}
+                      className={cn("h-11 min-w-16 rounded-md px-2 text-xs font-medium transition-colors", r.rsvp === "yes" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-accent")}
                     >
                       참석
                     </button>
@@ -186,7 +186,7 @@ export function AttendanceEditor({ matchId, players, attendance, lateThreshold, 
                       type="button"
                       aria-pressed={r.rsvp === "no"}
                       onClick={() => toggleRsvp(p.id, "no")}
-                      className={cn("h-11 min-w-16 rounded-md px-2 text-xs font-semibold transition-colors", r.rsvp === "no" ? "bg-neutral-600 text-white" : "bg-muted text-muted-foreground hover:bg-accent")}
+                      className={cn("h-11 min-w-16 rounded-md px-2 text-xs font-medium transition-colors", r.rsvp === "no" ? "bg-neutral-600 text-white" : "bg-muted text-muted-foreground hover:bg-accent")}
                     >
                       불참
                     </button>
@@ -194,7 +194,7 @@ export function AttendanceEditor({ matchId, players, attendance, lateThreshold, 
                 )}
               </div>
               {r.noteOpen && (
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <Input
                     value={r.note}
                     onChange={(e) => set(p.id, { note: e.target.value.slice(0, 120) })}
@@ -236,7 +236,7 @@ export function AttendanceEditor({ matchId, players, attendance, lateThreshold, 
         })}
       </ul>
 
-      <div className="bg-background/95 sticky z-10 py-2 backdrop-blur" style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}>
+      <div className="bg-background sticky z-10 border-t py-2" style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}>
         <Button size="lg" className="w-full" onClick={save} disabled={pending || !dirty}>
           <Save /> {pending ? "저장 중…" : dirty ? "저장" : "저장됨"}
         </Button>

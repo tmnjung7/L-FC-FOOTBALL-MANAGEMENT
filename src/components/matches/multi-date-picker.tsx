@@ -57,7 +57,7 @@ export function MultiDatePicker({ value, onChange, single = false }: Props) {
         <Button type="button" variant="ghost" size="icon" onClick={() => move(-1)} aria-label="이전 달">
           <ChevronLeft />
         </Button>
-        <p className="font-semibold">
+        <p className="font-medium">
           {cursor.y}년 {cursor.m + 1}월
         </p>
         <Button type="button" variant="ghost" size="icon" onClick={() => move(1)} aria-label="다음 달">
@@ -66,7 +66,7 @@ export function MultiDatePicker({ value, onChange, single = false }: Props) {
       </div>
       <div className="grid grid-cols-7 text-center">
         {WEEKDAYS.map((w, i) => (
-          <div key={w} className={cn("text-muted-foreground py-1 text-xs", i === 0 && "text-red-500", i === 6 && "text-blue-500")}>
+          <div key={w} className={cn("text-muted-foreground py-1 text-xs", i === 0 && "text-destructive", i === 6 && "text-blue-500")}>
             {w}
           </div>
         ))}
@@ -87,8 +87,8 @@ export function MultiDatePicker({ value, onChange, single = false }: Props) {
                 "mx-auto my-0.5 flex size-11 items-center justify-center rounded-full text-sm transition-colors",
                 isSel ? "bg-primary text-primary-foreground font-bold" : "hover:bg-accent",
                 !isSel && isPast && "text-muted-foreground/60",
-                !isSel && !isPast && dow === 0 && "text-red-500",
-                !isSel && !isPast && dow === 6 && "text-blue-500",
+                !isSel && !isPast && dow === 0 && "text-destructive",
+                !isSel && !isPast && dow === 6 && "text-muted-foreground",
                 isToday && !isSel && "ring-primary ring-2",
               )}
             >

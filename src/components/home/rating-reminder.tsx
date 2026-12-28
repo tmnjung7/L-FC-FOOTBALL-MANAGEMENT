@@ -11,12 +11,12 @@ export function RatingReminder({ pending }: { pending: PendingRating[] }) {
   return (
     <div className="flex flex-col gap-2">
       {pending.map(({ match, hoursLeft }) => (
-        <Card key={match.id} className="border-amber-300 bg-amber-50 dark:border-amber-700 dark:bg-amber-950/30">
+        <Card key={match.id}>
           <CardContent className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <Star className="size-6 shrink-0 text-amber-500" />
+              <Star className="size-6 shrink-0 text-muted-foreground" />
               <div>
-                <p className="font-semibold">{formatDateShort(match.match_date)} 모임 평점 남기기</p>
+                <p className="font-medium">{formatDateShort(match.match_date)} 모임 평점 남기기</p>
                 <p className="text-muted-foreground text-xs">마감까지 약 {hoursLeft}시간</p>
               </div>
             </div>

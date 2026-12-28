@@ -35,8 +35,8 @@ export function EventsTab({ matchId, data, canScore, opponent }: Props) {
         <p className="text-muted-foreground bg-card rounded-xl border px-4 py-6 text-center text-sm">쿼터가 없어서 득점을 기록할 수 없습니다. 쿼터 탭에서 먼저 만드세요.</p>
       ) : (
         games.map(({ game, events }) => (
-          <section key={game.id} className="bg-card rounded-xl border px-4 py-2 shadow-sm">
-            <h3 className="flex items-center justify-between py-1 text-sm font-semibold">
+          <section key={game.id} className="bg-card rounded-xl border px-4 py-2 shadow-xs">
+            <h3 className="flex items-center justify-between py-1 text-sm font-bold">
               <span>Q{game.game_number}</span>
               <span className="tabular-nums">
                 <span className="text-team-a">{game.team_a_score}</span> : <span className="text-team-b">{game.team_b_score}</span>

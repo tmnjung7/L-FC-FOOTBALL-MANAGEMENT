@@ -59,13 +59,13 @@ export function StatsTable({ rows }: { rows: PlayerSeasonStatsRow[] }) {
   }
 
   return (
-    <div className="bg-card overflow-x-auto rounded-xl border shadow-sm">
+    <div className="bg-card overflow-x-auto rounded-xl border shadow-xs">
       <table className="w-full text-sm">
         <thead className="bg-muted/60 text-muted-foreground text-xs">
           <tr>
             {COLS.map((c) => (
               <th key={c.key} className={cn("px-2 py-2 font-medium whitespace-nowrap", c.key === "name" ? "bg-muted/60 sticky left-0 z-10 text-left" : "text-center")}>
-                <button type="button" onClick={() => toggle(c.key)} className="inline-flex min-h-8 items-center gap-0.5">
+                <button type="button" onClick={() => toggle(c.key)} className="inline-flex min-h-8 items-center gap-1">
                   {c.label}
                   {sort.key === c.key && (sort.dir === "desc" ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />)}
                 </button>

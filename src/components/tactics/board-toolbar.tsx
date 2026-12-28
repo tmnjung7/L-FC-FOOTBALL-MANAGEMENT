@@ -40,7 +40,7 @@ function ToolBtn({ active, onClick, label, children, disabled }: { active?: bool
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "flex h-11 min-w-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md px-1.5 text-[10px] transition-colors disabled:opacity-40 [&_svg]:size-5",
+        "flex h-11 min-w-11 shrink-0 flex-col items-center justify-center gap-1 rounded-md px-2 text-[11px] transition-colors duration-150 disabled:opacity-40 [&_svg]:size-5",
         active ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-accent",
       )}
     >
@@ -147,8 +147,8 @@ export function BoardToolbar({ players, tactics, isAdmin, stageRef }: Props) {
 
   return (
     <div className="flex flex-col gap-2">
-      {/* 1줄: 도구 */}
-      <div className="flex gap-1 overflow-x-auto pb-1">
+      {/* 1줄: 도구 (좁은 화면에서는 줄바꿈) */}
+      <div className="flex flex-wrap gap-1">
         {TOOLS.map((t) => (
           <ToolBtn key={t.key} active={s.tool === t.key} onClick={() => s.setTool(t.key)} label={t.label}>{t.icon}</ToolBtn>
         ))}
@@ -160,7 +160,7 @@ export function BoardToolbar({ players, tactics, isAdmin, stageRef }: Props) {
         {/* 지우기: 낙서(화살표·영역·메모)만 / 전부 */}
         <Drawer>
           <DrawerTrigger asChild>
-            <button type="button" aria-label="지우기" title="지우기" className="bg-muted text-foreground hover:bg-accent flex h-11 min-w-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md px-1.5 text-[10px] [&_svg]:size-5">
+            <button type="button" aria-label="지우기" title="지우기" className="bg-muted text-foreground hover:bg-accent flex h-11 min-w-11 shrink-0 flex-col items-center justify-center gap-1 rounded-md px-2 text-[11px] [&_svg]:size-5">
               <Eraser />
               <span className="leading-none">지우기</span>
             </button>
@@ -196,7 +196,7 @@ export function BoardToolbar({ players, tactics, isAdmin, stageRef }: Props) {
       </div>
 
       {/* 2줄: 배치·선수·저장 */}
-      <div className="flex gap-1 overflow-x-auto pb-1">
+      <div className="flex flex-wrap gap-1">
         {/* 프리셋 */}
         <Drawer>
           <DrawerTrigger asChild><button type="button" className="bg-muted hover:bg-accent flex h-11 shrink-0 items-center gap-1 rounded-md px-3 text-xs font-medium"><LayoutGrid className="size-4" /> 포메이션</button></DrawerTrigger>
@@ -216,7 +216,7 @@ export function BoardToolbar({ players, tactics, isAdmin, stageRef }: Props) {
                   <DrawerClose asChild key={f.key}>
                     <Button type="button" variant="outline" size="lg" className="h-14 flex-col gap-0" onClick={() => applyFormation(f.key, "us")}>
                       <span className="font-bold">{f.name.split(" ")[0]}</span>
-                      <span className="text-muted-foreground text-[10px]">{f.name.replace(/^\S+\s?/, "") || "우리 팀"}</span>
+                      <span className="text-muted-foreground text-[11px]">{f.name.replace(/^\S+\s?/, "") || "우리 팀"}</span>
                     </Button>
                   </DrawerClose>
                 ))}
@@ -239,7 +239,7 @@ export function BoardToolbar({ players, tactics, isAdmin, stageRef }: Props) {
 
         {/* 선수 */}
         <Drawer>
-          <DrawerTrigger asChild><button type="button" className="bg-muted hover:bg-accent flex h-11 shrink-0 items-center gap-1 rounded-md px-3 text-xs font-medium"><Users className="size-4" /> 선수 {usCount > 0 && <span className="bg-primary text-primary-foreground rounded-full px-1.5 text-[10px]">{usCount}</span>}</button></DrawerTrigger>
+          <DrawerTrigger asChild><button type="button" className="bg-muted hover:bg-accent flex h-11 shrink-0 items-center gap-1 rounded-md px-3 text-xs font-medium"><Users className="size-4" /> 선수 {usCount > 0 && <span className="bg-primary text-primary-foreground rounded-full px-2 text-[11px]">{usCount}</span>}</button></DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>선수 올리기</DrawerTitle>
@@ -256,7 +256,7 @@ export function BoardToolbar({ players, tactics, isAdmin, stageRef }: Props) {
                         <button type="button" onClick={() => setChosen((prev) => { const n = new Set(prev); if (n.has(p.id)) n.delete(p.id); else n.add(p.id); return n; })} aria-pressed={picked} aria-label={`${p.name} 자동 배정 후보`} className={cn("flex size-11 shrink-0 items-center justify-center rounded-md border text-xs font-bold", picked ? "bg-primary text-primary-foreground border-primary" : "bg-card text-muted-foreground")}>{picked ? "✓" : ""}</button>
                         <button type="button" onClick={() => addPlayer(p)} className={cn("bg-card hover:bg-accent flex h-11 min-w-0 flex-1 items-center justify-between rounded-md border px-2 text-sm", onBoard && "opacity-50")}>
                           <span className="truncate font-medium">{p.name}</span>
-                          <span className="text-muted-foreground shrink-0 text-[10px]">{p.jersey_number != null ? `#${p.jersey_number}` : POSITION_LABEL[p.preferred_position].split("(")[0]}</span>
+                          <span className="text-muted-foreground shrink-0 text-[11px]">{p.jersey_number != null ? `#${p.jersey_number}` : POSITION_LABEL[p.preferred_position].split("(")[0]}</span>
                         </button>
                       </li>
                     );
@@ -289,7 +289,7 @@ export function BoardToolbar({ players, tactics, isAdmin, stageRef }: Props) {
                         <button type="button" onClick={() => load(t)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                           <TacticThumbnail board={t.board_json} className="h-12 w-24 shrink-0 rounded-md" />
                           <span className="min-w-0">
-                            <span className="block truncate font-semibold">{t.is_favorite ? "★ " : ""}{t.name}</span>
+                            <span className="block truncate font-medium">{t.is_favorite ? "★ " : ""}{t.name}</span>
                             <span className="text-muted-foreground block text-xs">{TACTIC_CATEGORY_LABEL[t.category]} · {t.format}{t.used_games ? ` · ${t.used_games}쿼터 사용` : ""} · {t.updated_at.slice(0, 10)}</span>
                           </span>
                         </button>

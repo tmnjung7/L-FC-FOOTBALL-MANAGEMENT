@@ -33,7 +33,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
         <AlertTriangle className="size-7" />
       </div>
       <div>
-        <p className="text-lg font-semibold">화면을 표시하는 중 오류가 났습니다</p>
+        <p className="text-lg font-medium">화면을 표시하는 중 오류가 났습니다</p>
         <p className="text-muted-foreground mt-1 text-sm">아래 문구를 캡처해서 보내 주시면 바로 고칠 수 있습니다.</p>
       </div>
       <pre className="bg-muted max-w-full overflow-x-auto rounded-md px-3 py-2 text-left text-xs whitespace-pre-wrap">

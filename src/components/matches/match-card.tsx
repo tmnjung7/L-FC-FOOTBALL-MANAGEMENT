@@ -19,13 +19,13 @@ export function MatchCard({ m, canDelete = false }: { m: MatchSummaryRow; canDel
   const st = m.status === "scheduled" && !isUpcoming ? { label: "기록 없음", variant: "muted" as const } : STATUS[m.status];
   return (
     <li className="flex items-center gap-1">
-      <Link href={`/matches/${m.match_id}`} className="bg-card hover:bg-accent flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-xl border px-4 py-3 shadow-sm">
+      <Link href={`/matches/${m.match_id}`} className="bg-card hover:bg-accent flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-xl border px-4 py-3 shadow-xs">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <p className="font-semibold">{formatDate(m.match_date)}</p>
-            <Badge variant={st.variant} className="h-5">{st.label}</Badge>
-            <Badge variant="outline" className="h-5">{m.format}</Badge>
-            {m.opponent && <Badge variant="teamB" className="h-5 max-w-28 truncate">vs {m.opponent}</Badge>}
+            <p className="font-medium">{formatDate(m.match_date)}</p>
+            <Badge variant={st.variant} className="">{st.label}</Badge>
+            <Badge variant="outline" className="">{m.format}</Badge>
+            {m.opponent && <Badge variant="outline" className="max-w-32 truncate">vs {m.opponent}</Badge>}
             {isUpcoming && <span className="text-muted-foreground text-xs">{relativeDays(m.match_date)}</span>}
           </div>
           <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">

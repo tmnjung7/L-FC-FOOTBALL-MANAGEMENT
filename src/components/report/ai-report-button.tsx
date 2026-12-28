@@ -28,7 +28,7 @@ export function AiReportButton({ matchId, configured, hasAi, generatedAt }: Prop
     return (
       <Card className="border-dashed">
         <CardContent className="text-muted-foreground text-xs">
-          <p className="text-foreground mb-1 flex items-center gap-1 text-sm font-semibold"><Sparkles className="size-4" /> AI 로 보고서 다듬기 (설정 필요)</p>
+          <p className="text-foreground mb-1 flex items-center gap-1 text-sm font-medium"><Sparkles className="size-4" /> AI 로 보고서 다듬기 (설정 필요)</p>
           Anthropic API 키를 Vercel 환경변수 <code>ANTHROPIC_API_KEY</code> 로 넣고 Redeploy 하면, 키워드·기록·총평을 바탕으로 자연스러운 보고서 글을 자동으로 써 줍니다. (경기당 약 10~20원)
         </CardContent>
       </Card>

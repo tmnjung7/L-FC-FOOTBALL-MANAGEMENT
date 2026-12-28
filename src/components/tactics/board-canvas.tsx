@@ -12,16 +12,17 @@ type Props = {
 };
 
 const COLORS = {
-  turf: "#2e8b4e",
-  line: "#eef7ef",
-  us: "#1e88e5",
-  them: "#e53935",
+  turf: "#2f7a4a",
+  line: "rgba(255,255,255,0.85)",
+  us: "#ffffff", // 우리: 흰 유니폼 + 그린 번호
+  usText: "#1f6b3a",
+  them: "#1f2328", // 상대: 잉크
   ball: "#ffffff",
-  grid: "rgba(255,255,255,0.22)",
-  zone: "rgba(255,235,59,0.35)",
-  zoneStroke: "#ffeb3b",
-  select: "#ffd54f",
-  note: "#fff8e1",
+  grid: "rgba(255,255,255,0.18)",
+  zone: "rgba(255,255,255,0.22)",
+  zoneStroke: "rgba(255,255,255,0.9)",
+  select: "#ffffff",
+  note: "#ffffff",
 };
 
 /** 드래그 중 손가락에 가려지지 않게 띄우는 거리(px) */
@@ -225,9 +226,9 @@ export function BoardCanvas({ stageRef }: Props) {
                 <Arrow
                   key={a.id}
                   points={[x1, y1, x2, y2]}
-                  stroke={sel ? COLORS.select : "#ffffff"}
-                  fill={sel ? COLORS.select : "#ffffff"}
-                  strokeWidth={sel ? 4 : 3}
+                  stroke="#ffffff"
+                  fill="#ffffff"
+                  strokeWidth={sel ? 5 : 3}
                   pointerLength={10}
                   pointerWidth={10}
                   dash={a.style === "pass" ? [8, 6] : undefined}
@@ -274,11 +275,11 @@ export function BoardCanvas({ stageRef }: Props) {
                 >
                   {/* 터치 영역 확장 */}
                   <Circle radius={r + 8} fill="transparent" />
-                  <Circle radius={r} fill={fill} stroke={sel ? COLORS.select : "#ffffff"} strokeWidth={sel ? 4 : 2} shadowBlur={sel ? 10 : 4} shadowColor="rgba(0,0,0,0.4)" />
+                  <Circle radius={r} fill={fill} stroke={sel ? COLORS.select : mk.kind === "us" ? COLORS.usText : "#ffffff"} strokeWidth={sel ? 4 : 2} shadowBlur={sel ? 8 : 3} shadowColor="rgba(0,0,0,0.35)" />
                   {mk.kind === "ball" ? (
                     <Circle radius={r * 0.45} fill="#222" />
                   ) : (
-                    <Text x={-r} y={-r} width={r * 2} height={r * 2} text={label} fontSize={label.length >= 3 ? r * 0.62 : r * 0.85} fontStyle="bold" fill="#fff" align="center" verticalAlign="middle" listening={false} />
+                    <Text x={-r} y={-r} width={r * 2} height={r * 2} text={label} fontSize={label.length >= 3 ? r * 0.62 : r * 0.85} fontStyle="bold" fill={mk.kind === "us" ? COLORS.usText : "#fff"} align="center" verticalAlign="middle" listening={false} />
                   )}
                 </Group>
               );

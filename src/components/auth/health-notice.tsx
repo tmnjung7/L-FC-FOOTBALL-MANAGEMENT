@@ -4,7 +4,7 @@ import type { Health } from "@/lib/supabase/health";
 function Row({ ok, label, hint }: { ok: boolean; label: string; hint?: string }) {
   return (
     <li className="flex items-start gap-2">
-      {ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" /> : <XCircle className="text-destructive mt-0.5 size-4 shrink-0" />}
+      {ok ? <CheckCircle2 className="mt-1 size-4 shrink-0 text-primary" /> : <XCircle className="text-destructive mt-1 size-4 shrink-0" />}
       <span>
         {label}
         {!ok && hint && <span className="text-muted-foreground block text-xs">{hint}</span>}
@@ -19,7 +19,7 @@ export function HealthNotice({ h }: { h: Health }) {
   if (allOk) return null;
   return (
     <div className="bg-muted mt-4 rounded-md px-3 py-2 text-sm">
-      <p className="mb-1 font-semibold">연결 진단</p>
+      <p className="mb-1 font-medium">연결 진단</p>
       <ul className="space-y-1">
         <Row
           ok={h.urlLooksValid}

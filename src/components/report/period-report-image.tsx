@@ -1,7 +1,7 @@
 import { METRICS, type Metric } from "@/components/stats/ranking";
 import type { PeriodReportData } from "@/lib/report/period-text";
 
-const MEDAL = ["🥇", "🥈", "🥉"];
+const MEDAL = ["1", "2", "3"];
 const SHOW: Metric[] = ["goals", "assists", "rating", "attendance", "gk", "late"];
 
 /** 결산 공유 이미지 (1080px, 인라인 스타일) */
@@ -9,7 +9,7 @@ export function PeriodReportImage({ d }: { d: PeriodReportData }) {
   const { stats: s, tops } = d;
   const ext = s.totals.externalWins + s.totals.externalDraws + s.totals.externalLosses;
   const S = {
-    wrap: { position: "fixed" as const, left: -20000, top: 0, width: 1080, padding: 64, background: "#fff", color: "#111827", fontFamily: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif", lineHeight: 1.4 },
+    wrap: { position: "fixed" as const, left: -20000, top: 0, width: 1080, padding: 64, background: "#fff", color: "#1f2328", fontFamily: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif", lineHeight: 1.4 },
     h1: { fontSize: 56, fontWeight: 900, margin: 0 },
     sub: { fontSize: 32, color: "#6b7280", margin: "8px 0 0" },
     big: { fontSize: 64, fontWeight: 900, margin: 0 },
@@ -19,7 +19,7 @@ export function PeriodReportImage({ d }: { d: PeriodReportData }) {
   };
   return (
     <div id="period-report-image" style={S.wrap} aria-hidden="true">
-      <p style={{ fontSize: 34, fontWeight: 700, color: "#16a34a", margin: 0 }}>📊 {d.teamName} 결산</p>
+      <p style={{ fontSize: 34, fontWeight: 700, color: "#15803d", margin: 0 }}>{d.teamName} 결산</p>
       <h1 style={S.h1}>{d.ai?.headline ?? `${d.period.label} 결산`}</h1>
       <p style={S.sub}>{d.period.label} · 모임 {s.matchCount}회 · {s.totals.games}쿼터 · 평균 참석 {s.totals.avgAttendees}명</p>
       {ext > 0 && <p style={{ ...S.big, marginTop: 24 }}>{s.totals.externalWins}승 {s.totals.externalDraws}무 {s.totals.externalLosses}패 <span style={{ fontSize: 34, color: "#6b7280", fontWeight: 500 }}>({s.totals.goalsFor}:{s.totals.goalsAgainst})</span></p>}

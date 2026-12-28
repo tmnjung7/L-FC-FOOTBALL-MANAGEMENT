@@ -22,7 +22,7 @@ export function MatchTabs({ matchId, active, counts }: { matchId: string; active
           aria-current={active === t.key ? "page" : undefined}
           className={cn(
             "flex h-10 items-center justify-center gap-1 rounded-md text-sm font-medium transition-colors",
-            active === t.key ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+            active === t.key ? "bg-background text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
           )}
         >
           {t.label}

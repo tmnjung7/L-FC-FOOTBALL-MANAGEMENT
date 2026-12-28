@@ -3,34 +3,37 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn/ui 디자인 토큰 (neutral 베이스 + 풋살 그린 포인트) */
+/*
+ * 디자인 토큰 — "벤치의 기록지와 전광판": 흰 종이, 잉크 검정 숫자, 피치 그린 한 가지.
+ * 표면(배경·카드·탭)은 전부 무채색, 색은 우리 팀(그린) 과 경고(빨강)에만 쓴다. 상대팀/B팀은 잉크(진회색).
+ */
 :root {
   --radius: 0.75rem;
   --background: oklch(0.985 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: oklch(0.2 0.012 260);          /* 잉크 */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.2 0.012 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.55 0.17 150);
+  --popover-foreground: oklch(0.2 0.012 260);
+  --primary: oklch(0.5 0.15 150);              /* 피치 그린 (흰 글자 대비 4.5:1 이상) */
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.96 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0 0);
-  --input: oklch(0.91 0 0);
-  --ring: oklch(0.55 0.17 150);
-  --chart-1: oklch(0.55 0.17 150);
-  --chart-2: oklch(0.6 0.2 260);
-  --chart-3: oklch(0.75 0.18 70);
-  --chart-4: oklch(0.6 0.22 20);
-  --chart-5: oklch(0.65 0.15 320);
-  --team-a: oklch(0.6 0.2 260);
-  --team-b: oklch(0.62 0.22 25);
+  --secondary: oklch(0.96 0.003 260);
+  --secondary-foreground: oklch(0.2 0.012 260);
+  --muted: oklch(0.96 0.003 260);
+  --muted-foreground: oklch(0.5 0.01 260);     /* 보조 글자 (4.5:1) */
+  --accent: oklch(0.955 0.003 260);
+  --accent-foreground: oklch(0.2 0.012 260);
+  --destructive: oklch(0.55 0.22 27);          /* 경고 전용: 결석·삭제·오류 */
+  --border: oklch(0.2 0.012 260 / 9%);         /* 잉크 9% 헤어라인 */
+  --input: oklch(0.2 0.012 260 / 14%);
+  --ring: oklch(0.5 0.15 150);
+  --chart-1: oklch(0.5 0.15 150);              /* 우리·주인공 */
+  --chart-2: oklch(0.3 0.015 260);             /* 상대·비교 */
+  --chart-3: oklch(0.66 0.008 260);
+  --chart-4: oklch(0.8 0.006 260);
+  --chart-5: oklch(0.9 0.004 260);
+  --team-a: oklch(0.5 0.15 150);               /* 우리 = 그린 */
+  --team-b: oklch(0.3 0.015 260);              /* 상대·B팀 = 잉크 */
 }
 
 .dark {
@@ -40,8 +43,10 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.7 0.17 150);
+  --primary: oklch(0.72 0.15 150);
   --primary-foreground: oklch(0.145 0 0);
+  --team-a: oklch(0.72 0.15 150);
+  --team-b: oklch(0.85 0.01 260);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -55,10 +60,13 @@
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  /* 모서리 3단계: 컨트롤 8 / 카드 12 / 시트 16 */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -84,9 +92,10 @@
   --color-chart-5: var(--chart-5);
   --color-team-a: var(--team-a);
   --color-team-b: var(--team-b);
+  /* 기기 기본 한글 폰트(iOS Apple SD Gothic Neo, Android Noto Sans KR). 웹폰트 내려받기 없음 — 속도 우선 */
   --font-sans:
-    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", system-ui, sans-serif;
 }
 
 @layer base {
@@ -103,6 +112,13 @@
     min-width: 360px;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
+    /* 한글: 단어 중간에서 줄이 끊기지 않게, 긴 링크·숫자는 어디서든 꺾이게 */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
   }
   /* 터치 디바이스에서 탭 하이라이트 제거 */
   button, a {

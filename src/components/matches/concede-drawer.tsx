@@ -41,7 +41,7 @@ export function ConcedeDrawer({ matchId, gameId, opponent, lineup, getMinute, tr
           {ownGoalMode ? (
             <div className="grid grid-cols-2 gap-2">
               {ours.map((p) => (
-                <button key={p.player_id} type="button" disabled={pending} onClick={() => save(p.player_id)} className="bg-team-a h-14 rounded-xl text-base font-bold text-white shadow-sm active:scale-[0.97]">
+                <button key={p.player_id} type="button" disabled={pending} onClick={() => save(p.player_id)} className="bg-team-a h-14 rounded-xl text-base font-bold text-white shadow-xs active:scale-[0.97]">
                   {p.name}
                 </button>
               ))}

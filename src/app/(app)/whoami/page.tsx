@@ -54,7 +54,7 @@ export default async function WhoAmIPage({ searchParams }: Props) {
                           type="submit"
                           aria-pressed={selected}
                           className={cn(
-                            "bg-card flex min-h-16 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left shadow-sm transition-colors active:scale-[0.98]",
+                            "bg-card flex min-h-16 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left shadow-xs transition-colors active:scale-[0.98]",
                             selected ? "border-primary bg-primary/10" : "hover:bg-accent",
                           )}
                         >
@@ -62,7 +62,7 @@ export default async function WhoAmIPage({ searchParams }: Props) {
                             {p.jersey_number ?? <UserRound className="size-5" />}
                           </span>
                           <span className="min-w-0">
-                            <span className="block truncate font-semibold">{p.name}</span>
+                            <span className="block truncate font-medium">{p.name}</span>
                             <span className="text-muted-foreground block truncate text-xs">
                               {p.nickname ? `${p.nickname} · ` : ""}{POSITION_LABEL[p.preferred_position]}
                             </span>

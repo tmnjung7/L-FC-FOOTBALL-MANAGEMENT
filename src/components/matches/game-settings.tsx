@@ -47,7 +47,7 @@ export function GameSettings({ matchId, game, tactics }: Props) {
   }
 
   return (
-    <div className="bg-card flex flex-col gap-3 rounded-xl border p-3 shadow-sm">
+    <div className="bg-card flex flex-col gap-3 rounded-xl border p-3 shadow-xs">
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
           <Label htmlFor="g-dur" className="text-xs">쿼터 시간(분)</Label>

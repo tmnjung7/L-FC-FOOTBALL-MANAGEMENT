@@ -5,7 +5,7 @@ import { METRICS, type Metric } from "@/components/stats/ranking";
 import { formatDateShort } from "@/lib/date";
 import type { PeriodReportData } from "@/lib/report/period-text";
 
-const MEDAL = ["🥇", "🥈", "🥉"];
+const MEDAL = ["1", "2", "3"];
 const SHOW: Metric[] = ["goals", "assists", "points", "rating", "attendance", "gk", "late", "noshow"];
 
 export function PeriodReportView({ d }: { d: PeriodReportData }) {
@@ -16,7 +16,7 @@ export function PeriodReportView({ d }: { d: PeriodReportData }) {
       <Card>
         <CardContent className="flex flex-col gap-2">
           <p className="text-lg font-bold">{d.teamName} {d.period.label} 결산</p>
-          {d.ai?.headline && <p className="text-primary text-base font-semibold">「{d.ai.headline}」</p>}
+          {d.ai?.headline && <p className="text-primary text-base font-medium">「{d.ai.headline}」</p>}
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="bg-muted/60 rounded-lg p-2"><p className="text-muted-foreground text-xs">모임</p><p className="text-xl font-bold">{s.matchCount}</p></div>
             <div className="bg-muted/60 rounded-lg p-2"><p className="text-muted-foreground text-xs">쿼터</p><p className="text-xl font-bold">{s.totals.games}</p></div>
@@ -29,7 +29,7 @@ export function PeriodReportView({ d }: { d: PeriodReportData }) {
       </Card>
 
       {(d.ai?.summary || d.narrative.length > 0) && (
-        <Card className="border-primary/30 bg-primary/5">
+        <Card>
           <CardContent className="flex flex-col gap-2 text-sm leading-relaxed">
             <p className="whitespace-pre-line">{d.ai?.summary ?? d.narrative.join(" ")}</p>
             {d.ai?.highlights?.length ? <ul className="list-disc pl-5">{d.ai.highlights.map((h, i) => <li key={i}>{h}</li>)}</ul> : null}
@@ -62,9 +62,9 @@ export function PeriodReportView({ d }: { d: PeriodReportData }) {
             const rows = tops[m];
             return (
               <div key={m} className="bg-muted/60 rounded-lg p-3">
-                <p className="text-muted-foreground mb-1 text-xs font-semibold">{meta.label}{meta.desc ? ` · ${meta.desc}` : ""}</p>
+                <p className="text-muted-foreground mb-1 text-xs font-medium">{meta.label}{meta.desc ? ` · ${meta.desc}` : ""}</p>
                 {rows.length === 0 ? <p className="text-muted-foreground text-sm">없음</p> : (
-                  <ol className="space-y-0.5 text-sm">{rows.map((r) => <li key={r.name} className="flex justify-between"><span>{MEDAL[r.rank - 1] ?? r.rank} {r.name}</span><b className="tabular-nums">{m === "rating" ? r.value.toFixed(2) : m === "attendance" ? r.value.toFixed(0) : r.value}{meta.unit}</b></li>)}</ol>
+                  <ol className="space-y-1 text-sm">{rows.map((r) => <li key={r.name} className="flex justify-between"><span>{MEDAL[r.rank - 1] ?? r.rank} {r.name}</span><b className="tabular-nums">{m === "rating" ? r.value.toFixed(2) : m === "attendance" ? r.value.toFixed(0) : r.value}{meta.unit}</b></li>)}</ol>
                 )}
               </div>
             );
@@ -75,7 +75,7 @@ export function PeriodReportView({ d }: { d: PeriodReportData }) {
       {s.playTime.length > 0 && (
         <Card>
           <CardHeader><CardTitle className="text-base">출전 쿼터 (공평도)</CardTitle></CardHeader>
-          <CardContent className="flex flex-wrap gap-1.5 text-sm">
+          <CardContent className="flex flex-wrap gap-2 text-sm">
             {s.playTime.map((p) => <span key={p.name} className="bg-muted rounded-md px-2 py-1">{p.name} <b>{p.played}</b><span className="text-muted-foreground text-xs">/휴식 {p.rest}</span></span>)}
           </CardContent>
         </Card>

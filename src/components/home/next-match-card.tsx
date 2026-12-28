@@ -25,13 +25,13 @@ export function NextMatchCard({ next, hasPlayer }: Props) {
   const { match, going, notGoing, mine } = next;
 
   return (
-    <Card className="border-primary/30 bg-primary/5">
+    <Card>
       <CardHeader className="flex-row items-start justify-between">
         <div>
-          <CardTitle className="text-base">다음 모임</CardTitle>
-          <p className="mt-1 text-2xl font-bold">{formatDate(match.match_date)}</p>
+          <CardTitle className="text-muted-foreground text-sm font-medium">다음 모임</CardTitle>
+          <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums">{formatDate(match.match_date)}</p>
         </div>
-        <Badge variant="default">{relativeDays(match.match_date)}</Badge>
+        <Badge variant="outline">{relativeDays(match.match_date)}</Badge>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <dl className="text-muted-foreground grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-sm">
@@ -41,7 +41,7 @@ export function NextMatchCard({ next, hasPlayer }: Props) {
           <dd>{match.venue || "장소 미정"}</dd>
           <dt className="flex items-center"><Users className="size-4" /></dt>
           <dd>
-            투표 참석 <span className="text-foreground font-semibold">{going}명</span>
+            투표 참석 <span className="text-foreground font-medium">{going}명</span>
             {notGoing > 0 && <> · 불참 {notGoing}명</>}
           </dd>
         </dl>

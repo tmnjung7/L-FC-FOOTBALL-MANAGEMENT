@@ -72,7 +72,7 @@ export function QuickGoalDrawer({ matchId, gameId, team, lineup, getMinute, trig
                       type="button"
                       disabled={pending}
                       onClick={() => { setScorer(p); if (ownGoal) { setStep("assist"); } else setStep("assist"); }}
-                      className={cn("h-14 rounded-xl text-base font-bold text-white shadow-sm active:scale-[0.97]", scorerTeam === "A" ? "bg-team-a" : "bg-team-b")}
+                      className={cn("h-14 rounded-xl text-base font-bold text-white shadow-xs active:scale-[0.97]", scorerTeam === "A" ? "bg-team-a" : "bg-team-b")}
                     >
                       {p.name}
                     </button>
@@ -80,7 +80,7 @@ export function QuickGoalDrawer({ matchId, gameId, team, lineup, getMinute, trig
                 </div>
               )}
               {lineup.some((l) => l.team !== team) && (
-                <button type="button" onClick={() => setOwnGoal((v) => !v)} className={cn("text-muted-foreground self-center text-xs underline-offset-4 hover:underline", ownGoal && "text-destructive font-semibold")}>
+                <button type="button" onClick={() => setOwnGoal((v) => !v)} className={cn("text-muted-foreground self-center text-xs underline-offset-4 hover:underline", ownGoal && "text-destructive font-medium")}>
                   {ownGoal ? "자책골 취소 (우리 팀 득점으로)" : "상대 선수 자책골인가요?"}
                 </button>
               )}
@@ -99,7 +99,7 @@ export function QuickGoalDrawer({ matchId, gameId, team, lineup, getMinute, trig
               {!ownGoal && (
                 <div className="grid grid-cols-2 gap-2">
                   {assistList.map((p) => (
-                    <button key={p.player_id} type="button" disabled={pending} onClick={() => save(p.player_id)} className="bg-card hover:bg-accent h-14 rounded-xl border text-base font-semibold active:scale-[0.97]">
+                    <button key={p.player_id} type="button" disabled={pending} onClick={() => save(p.player_id)} className="bg-card hover:bg-accent h-14 rounded-xl border text-base font-medium active:scale-[0.97]">
                       {p.name}
                     </button>
                   ))}

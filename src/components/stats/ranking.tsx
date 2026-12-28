@@ -41,7 +41,6 @@ export function rankPlayers(rows: PlayerSeasonStatsRow[], m: Metric): { r: Playe
   });
 }
 
-const MEDAL = ["🥇", "🥈", "🥉"];
 
 function sub(r: PlayerSeasonStatsRow, m: Metric): string {
   switch (m) {
@@ -59,16 +58,16 @@ export function Ranking({ rows, metric, id, title }: { rows: PlayerSeasonStatsRo
   const ranked = rankPlayers(rows, metric);
   const meta = METRICS.find((x) => x.key === metric)!;
   return (
-    <div id={id} className="bg-card rounded-xl border p-3 shadow-sm">
-      {title && <p className="mb-2 text-center text-base font-bold">{title}</p>}
-      <p className="text-muted-foreground mb-2 text-xs">{meta.label} 랭킹{meta.desc ? ` · ${meta.desc}` : ""}</p>
+    <div id={id} className="bg-card rounded-xl border p-3 shadow-xs">
+      <p className="mb-1 text-sm font-bold">{title ?? `${meta.label} 랭킹`}</p>
+      {meta.desc && <p className="text-muted-foreground mb-2 text-xs">{meta.desc}</p>}
       {ranked.length === 0 ? (
         <p className="text-muted-foreground py-6 text-center text-sm">이 기간 기록이 없습니다.</p>
       ) : (
         <ol className="divide-y">
           {ranked.map(({ r, v, rank }) => (
-            <li key={r.player_id} className={cn("flex min-h-12 items-center gap-3 py-1.5", rank <= 3 && "font-semibold")}>
-              <span className={cn("w-8 shrink-0 text-center text-lg", rank > 3 && "text-muted-foreground text-sm")}>{rank <= 3 ? MEDAL[rank - 1] : rank}</span>
+            <li key={r.player_id} className={cn("flex min-h-12 items-center gap-3 py-2", rank === 1 && "font-medium")}>
+              <span className={cn("w-6 shrink-0 text-right text-sm tabular-nums", rank === 1 ? "text-primary font-bold" : "text-muted-foreground")}>{rank}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate">{r.name}</span>
                 <span className="text-muted-foreground block text-xs font-normal">{sub(r, metric)}</span>

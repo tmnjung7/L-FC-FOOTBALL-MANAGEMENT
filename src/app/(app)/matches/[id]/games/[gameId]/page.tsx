@@ -51,9 +51,9 @@ export default async function GamePage({ params }: Props) {
   const labelB = external ? match.opponent! : "B팀";
 
   const lineupSection = (
-    <section className={lineupEmpty && viewer.canScore ? "ring-primary/40 rounded-xl ring-2 ring-offset-2" : undefined}>
-      <h3 className="mb-2 flex items-center gap-2 px-1 text-sm font-semibold">
-        <span className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-full text-xs">1</span>
+    <section className={lineupEmpty && viewer.canScore ? "ring-foreground/15 rounded-xl ring-2 ring-offset-2" : undefined}>
+      <h3 className="mb-2 flex items-center gap-2 px-1 text-sm font-bold">
+        <span className="bg-foreground text-background flex size-5 items-center justify-center rounded-full text-[11px] tabular-nums">1</span>
         {external ? "출전 선수" : "편성"} {current.lineup.length}명
         {lineupEmpty && viewer.canScore && <span className="text-primary text-xs font-normal">{external ? "← 먼저 출전할 선수를 고르세요" : "← 먼저 여기서 A팀/B팀을 정하세요"}</span>}
       </h3>
@@ -75,8 +75,8 @@ export default async function GamePage({ params }: Props) {
               <Badge variant={team === "A" ? "teamA" : "teamB"} className="mb-1">{team === "A" ? labelA : labelB}</Badge>
               <ul className="text-sm">
                 {current.lineup.filter((l) => l.team === team).map((l) => (
-                  <li key={l.id} className="flex justify-between py-0.5">
-                    <span>{l.position === "GK" ? "🧤 " : ""}{l.name}</span>
+                  <li key={l.id} className="flex justify-between py-1">
+                    <span>{l.name}</span>
                     <span className="text-muted-foreground text-xs">{l.position ?? ""}</span>
                   </li>
                 ))}
@@ -90,14 +90,14 @@ export default async function GamePage({ params }: Props) {
 
   const scoreSection = (
     <div className="flex flex-col gap-4">
-      <h3 className="flex items-center gap-2 px-1 text-sm font-semibold">
-        <span className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-full text-xs">2</span>
+      <h3 className="flex items-center gap-2 px-1 text-sm font-bold">
+        <span className="bg-foreground text-background flex size-5 items-center justify-center rounded-full text-[11px] tabular-nums">2</span>
         타이머 시작 → 골 버튼
       </h3>
       <Scoreboard matchId={matchId} current={current} canScore={viewer.canScore} opponent={match.opponent} />
-      <section className="bg-card rounded-xl border px-4 py-2 shadow-sm">
-        <h3 className="flex items-center gap-2 py-1 text-sm font-semibold">
-          <span className="bg-muted text-muted-foreground flex size-6 items-center justify-center rounded-full text-xs">3</span>
+      <section className="bg-card rounded-xl border px-4 py-2 shadow-xs">
+        <h3 className="flex items-center gap-2 py-1 text-sm font-bold">
+          <span className="bg-muted text-muted-foreground flex size-5 items-center justify-center rounded-full text-[11px] tabular-nums">3</span>
           이 쿼터 득점 {current.events.length}
         </h3>
         <EventList matchId={matchId} gameId={gameId} events={current.events} canScore={viewer.canScore} labelA={labelA} labelB={labelB} />
@@ -135,8 +135,8 @@ export default async function GamePage({ params }: Props) {
       <div className="flex flex-col gap-5 py-3 md:grid md:grid-cols-2 md:items-start">
         {!viewer.canScore && (
           <p className="text-muted-foreground bg-muted rounded-md px-3 py-2 text-xs md:col-span-2">
-            편성 수정·득점 입력·쿼터 추가/삭제는 대표 계정(lfc1·lfc2·lfc3)으로 <Link href="/login" className="text-primary underline-offset-4 hover:underline">로그인</Link>하면 보입니다.
-            {viewer.user ? " (로그인은 됐지만 권한이 없습니다 — 홈의 안내를 확인하세요)" : ""}
+            기록 입력은 대표가 <Link href="/login" className="text-primary underline-offset-4 hover:underline">로그인</Link>하면 보입니다.
+            {viewer.user ? " 로그인은 됐지만 권한이 없습니다. 홈의 안내를 확인하세요." : ""}
           </p>
         )}
         {lineupEmpty && viewer.canScore ? (

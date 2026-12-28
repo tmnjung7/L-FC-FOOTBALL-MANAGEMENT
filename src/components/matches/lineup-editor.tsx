@@ -137,12 +137,12 @@ export function LineupEditor({ matchId, gameId, attendees, lineup, perTeam, hasP
   function TeamBox({ team, list }: { team: TeamSide; list: PlayerRow[] }) {
     const over = list.length > perTeam;
     return (
-      <div className={cn("rounded-xl border p-2", team === "A" ? "border-team-a/40 bg-team-a/5" : "border-team-b/40 bg-team-b/5")}>
+      <div className="bg-card rounded-xl border p-2">
         <p className={cn("mb-1 flex items-center justify-between text-xs font-bold", team === "A" ? "text-team-a" : "text-team-b")}>
           <span>{external ? "출전" : `${team}팀`}</span>
           <span className={cn(over && "text-destructive")}>
             {list.length}/{perTeam}
-            {list.length > 0 && !list.some((p) => slots.get(p.id)?.position === "GK") && <span className="ml-1 font-normal text-amber-600">GK 미지정</span>}
+            {list.length > 0 && !list.some((p) => slots.get(p.id)?.position === "GK") && <span className="ml-1 font-normal text-muted-foreground">GK 미지정</span>}
           </span>
         </p>
         {list.length === 0 ? (
@@ -167,7 +167,7 @@ export function LineupEditor({ matchId, gameId, attendees, lineup, perTeam, hasP
                   type="button"
                   onClick={() => toggleGk(p.id)}
                   aria-pressed={slots.get(p.id)?.position === "GK"}
-                  className={cn("h-8 min-w-9 rounded px-1.5 text-xs font-bold", slots.get(p.id)?.position === "GK" ? "bg-amber-400 text-black" : "bg-muted text-muted-foreground")}
+                  className={cn("h-8 min-w-9 rounded px-2 text-xs font-bold", slots.get(p.id)?.position === "GK" ? "bg-foreground text-background" : "bg-muted text-muted-foreground")}
                   title="골키퍼 지정"
                 >
                   GK
@@ -175,7 +175,7 @@ export function LineupEditor({ matchId, gameId, attendees, lineup, perTeam, hasP
                 <button
                   type="button"
                   onClick={() => cyclePosition(p.id)}
-                  className="text-muted-foreground bg-muted h-8 min-w-11 rounded px-1.5 text-[11px] font-semibold"
+                  className="text-muted-foreground bg-muted h-8 min-w-11 rounded px-2 text-[11px] font-medium"
                   title="탭: 포지션 변경"
                 >
                   {slots.get(p.id)?.position && slots.get(p.id)?.position !== "GK" ? slots.get(p.id)?.position : "포지션"}
@@ -213,10 +213,10 @@ export function LineupEditor({ matchId, gameId, attendees, lineup, perTeam, hasP
       </div>
 
       <div className="rounded-xl border p-2">
-        <p className="text-muted-foreground mb-1 text-xs font-semibold">
+        <p className="text-muted-foreground mb-1 text-xs font-medium">
           휴식 {rest.length}명 {attendees.length === 0 ? "· 출석 탭에서 참석자(또는 투표 참석)를 먼저 체크하세요" : external ? "· 이름을 탭하면 출전 ↔ 휴식" : "· 이름을 탭: 한 번 → A팀, 두 번 → B팀, 세 번 → 휴식"}
         </p>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {rest.map((p) => (
             <button
               key={p.id}
@@ -224,9 +224,9 @@ export function LineupEditor({ matchId, gameId, attendees, lineup, perTeam, hasP
               onClick={() => cycle(p.id)}
               className="bg-card hover:bg-accent flex h-11 items-center gap-1 rounded-full border px-3 text-sm"
             >
-              {p.is_guest && <span className="text-[10px] text-amber-700">용병</span>}
+              {p.is_guest && <span className="text-[11px] text-muted-foreground">용병</span>}
               {p.name}
-              <span className="text-muted-foreground text-[10px] tabular-nums">{quartersByPlayer.get(p.id) ?? 0}</span>
+              <span className="text-muted-foreground text-[11px] tabular-nums">{quartersByPlayer.get(p.id) ?? 0}</span>
             </button>
           ))}
         </div>

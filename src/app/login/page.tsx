@@ -28,7 +28,7 @@ export default async function LoginPage({ searchParams }: Props) {
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>대표 로그인</CardTitle>
-          <CardDescription>기록 입력(선수·경기·득점)은 대표 계정만 가능합니다. 보기만 할 땐 로그인이 필요 없습니다.</CardDescription>
+          <CardDescription>기록 입력은 대표만 합니다. 보기만 할 때는 로그인이 필요 없습니다.</CardDescription>
         </CardHeader>
         <CardContent>
           {!isSupabaseConfigured ? (

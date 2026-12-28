@@ -32,7 +32,7 @@ export function SettingsForm({ s }: { s: TeamSettingsRow }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="bg-card flex flex-col gap-3 rounded-xl border p-4 shadow-sm">
+      <section className="bg-card flex flex-col gap-3 rounded-xl border p-4 shadow-xs">
         <div className="flex flex-col gap-2"><Label htmlFor="s-name">팀 이름</Label><Input id="s-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} /></div>
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-2"><Label htmlFor="s-format">기본 경기 형식</Label>
@@ -43,7 +43,7 @@ export function SettingsForm({ s }: { s: TeamSettingsRow }) {
         <div className="flex flex-col gap-2"><Label htmlFor="s-late">지각 기준(분)</Label><Input id="s-late" inputMode="numeric" pattern="[0-9]*" value={late} onChange={(e) => setLate(e.target.value.replace(/\D/g, "").slice(0, 3))} /><p className="text-muted-foreground text-xs">출석 탭에서 &lsquo;지각&rsquo;을 누르면 이 값이 기본으로 들어갑니다.</p></div>
       </section>
 
-      <section className="bg-card flex flex-col gap-3 rounded-xl border p-4 shadow-sm">
+      <section className="bg-card flex flex-col gap-3 rounded-xl border p-4 shadow-xs">
         <div className="flex items-center justify-between gap-3">
           <div>
             <Label htmlFor="s-rating">팀원 평점·MVP 투표 기능</Label>

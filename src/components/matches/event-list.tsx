@@ -30,7 +30,7 @@ export function EventList({ matchId, gameId, events, canScore, labelA = "A", lab
     <ul className="divide-y">
       {events.map((e) => (
         <li key={e.id} className="flex min-h-11 items-center gap-2 py-1.5 text-sm">
-          <Badge variant={e.team === "A" ? "teamA" : "teamB"} className="h-5 max-w-20 justify-center truncate px-1.5">{e.team === "A" ? labelA : labelB}</Badge>
+          <Badge variant={e.team === "A" ? "teamA" : "teamB"} className="max-w-20 justify-center truncate px-2">{e.team === "A" ? labelA : labelB}</Badge>
           <span className="text-muted-foreground w-9 shrink-0 text-xs tabular-nums">{e.minute != null ? `${e.minute}'` : ""}</span>
           <span className="min-w-0 flex-1 truncate">
             <b>{e.scorer_id ? e.scorer_name : "실점"}</b>
