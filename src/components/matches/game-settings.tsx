@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ConfirmDrawer } from "@/components/ui/confirm-drawer";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -38,7 +39,6 @@ export function GameSettings({ matchId, game, tactics }: Props) {
   }
 
   function remove() {
-    if (!confirm(`Q${game.game_number} 쿼터를 삭제할까요? 득점·편성 기록도 함께 지워집니다.`)) return;
     startTransition(async () => {
       const r = await deleteGame(matchId, game.id);
       if ("error" in r) toast.error(r.error);
@@ -63,9 +63,19 @@ export function GameSettings({ matchId, game, tactics }: Props) {
           </NativeSelect>
         </div>
       </div>
-      <Button type="button" variant="ghost" size="sm" className="text-destructive self-end" onClick={remove} disabled={pending}>
-        <Trash2 /> 이 쿼터 삭제
-      </Button>
+      <ConfirmDrawer
+        trigger={
+          <Button type="button" variant="ghost" size="sm" className="text-destructive self-end" disabled={pending}>
+            <Trash2 /> 이 쿼터 삭제
+          </Button>
+        }
+        title={`Q${game.game_number} 쿼터를 삭제할까요?`}
+        description="이 쿼터의 득점·편성 기록도 함께 지워지며 되돌릴 수 없습니다."
+        confirmLabel="삭제"
+        destructive
+        pending={pending}
+        onConfirm={remove}
+      />
     </div>
   );
 }

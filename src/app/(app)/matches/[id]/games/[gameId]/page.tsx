@@ -95,12 +95,6 @@ export default async function GamePage({ params }: Props) {
         타이머 시작 → 골 버튼
       </h3>
       <Scoreboard matchId={matchId} current={current} canScore={viewer.canScore} opponent={match.opponent} />
-      {viewer.canScore && isLast && (
-        <div className="flex flex-col gap-2">
-          <NewGameButton matchId={matchId} hasPrevious size="lg" label={`다음 쿼터 (Q${current.game.game_number + 1}) 시작 — 편성 그대로 복사`} />
-          {match.status === "scheduled" && <FinishMatchButton matchId={matchId} gameCount={data.games.length} className="h-12" />}
-        </div>
-      )}
       <section className="bg-card rounded-xl border px-4 py-2 shadow-sm">
         <h3 className="flex items-center gap-2 py-1 text-sm font-semibold">
           <span className="bg-muted text-muted-foreground flex size-6 items-center justify-center rounded-full text-xs">3</span>
@@ -108,6 +102,13 @@ export default async function GamePage({ params }: Props) {
         </h3>
         <EventList matchId={matchId} gameId={gameId} events={current.events} canScore={viewer.canScore} labelA={labelA} labelB={labelB} />
       </section>
+      {viewer.canScore && isLast && (
+        <section className="bg-muted/50 flex flex-col gap-2 rounded-xl border border-dashed p-3">
+          <p className="text-muted-foreground text-xs">쿼터가 끝난 뒤에 · 누르면 한 번 더 물어봅니다</p>
+          <NewGameButton matchId={matchId} hasPrevious size="lg" variant="outline" nextNumber={current.game.game_number + 1} label={`다음 쿼터 (Q${current.game.game_number + 1}) 시작`} />
+          {match.status === "scheduled" && <FinishMatchButton matchId={matchId} gameCount={data.games.length} className="h-12" variant="ghost" />}
+        </section>
+      )}
     </div>
   );
 

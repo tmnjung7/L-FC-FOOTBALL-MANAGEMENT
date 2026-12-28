@@ -57,10 +57,10 @@ export function RecordCta({ matchId, games, canScore, attendeeCount, status, lab
               <Button asChild size="lg" className="h-14 text-base">
                 <Link href={`/matches/${matchId}/games/${last.game.id}`}><Play /> Q{last.game.game_number} 점수판 열기</Link>
               </Button>
-              <NewGameButton matchId={matchId} hasPrevious size="lg" label="다음 쿼터" />
+              <NewGameButton matchId={matchId} hasPrevious size="lg" label="다음 쿼터" nextNumber={last.game.game_number + 1} />
             </div>
             <FinishMatchButton matchId={matchId} gameCount={games.length} className="h-12" />
-            <p className="text-muted-foreground text-center text-xs">마지막 쿼터까지 끝났으면 &lsquo;경기 종료&rsquo;를 눌러 완료 처리하세요.</p>
+            <p className="text-muted-foreground text-center text-xs">다음 쿼터·경기 종료는 누르면 한 번 더 물어봅니다. 마지막 쿼터까지 끝났으면 &lsquo;경기 종료&rsquo;를 누르세요.</p>
           </>
         )}
       </CardContent>

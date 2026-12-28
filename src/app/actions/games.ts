@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getViewer } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { PositionType, TeamSide } from "@/types/database";
+import { rotateLineup } from "@/lib/lineup-rotation";
 
 export type ActionResult = { ok: true; id?: string } | { error: string };
 
@@ -22,16 +23,17 @@ export type LineupRow = { player_id: string; team: TeamSide; position: PositionT
 
 /**
  * 쿼터 추가. 번호는 자동(마지막+1), 시간은 팀 설정 기본값.
- * copyPrevious 면 직전 쿼터의 편성(A/B/포지션)을 그대로 복사한다.
+ * copyPrevious 면 직전 쿼터를 바탕으로 편성 초안을 만든다 — 쉰 선수 우선(rotateLineup).
  */
 export async function createGame(matchId: string, opts: { copyPrevious: boolean; durationMin?: number }): Promise<ActionResult> {
   const viewer = await getViewer();
   if (!viewer.canScore) return { error: "쿼터 추가는 대표 계정 로그인 후 가능합니다." };
   const supabase = await createClient();
 
-  const [{ data: last }, { data: settings }] = await Promise.all([
+  const [{ data: last }, { data: settings }, { data: match }] = await Promise.all([
     supabase.from("games").select("id, game_number").eq("match_id", matchId).order("game_number", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("team_settings").select("default_quarter_min").eq("id", 1).maybeSingle(),
+    supabase.from("matches").select("format, opponent").eq("id", matchId).maybeSingle(),
   ]);
   const nextNumber = (last?.game_number ?? 0) + 1;
   const duration = opts.durationMin ?? settings?.default_quarter_min ?? 12;
@@ -44,9 +46,25 @@ export async function createGame(matchId: string, opts: { copyPrevious: boolean;
   if (error) return { error: friendly(error.message) };
 
   if (opts.copyPrevious && last) {
-    const { data: prev } = await supabase.from("game_players").select("player_id, team, position").eq("game_id", last.id);
+    const [{ data: prev }, { data: att }, { data: allGames }] = await Promise.all([
+      supabase.from("game_players").select("player_id, team, position").eq("game_id", last.id),
+      supabase.from("attendance").select("player_id, status, rsvp").eq("match_id", matchId),
+      supabase.from("games").select("id").eq("match_id", matchId),
+    ]);
     if (prev?.length) {
-      const { error: e2 } = await supabase.from("game_players").insert(prev.map((r) => ({ ...r, game_id: game.id })));
+      // 참석자: 당일 출석/지각 확정자, 아직 확정 전이면 투표 참석자 (쿼터 화면의 편성 후보와 같은 기준)
+      const attendees = (att ?? [])
+        .filter((a) => a.status === "present" || a.status === "late" || (a.status === null && a.rsvp === "yes"))
+        .map((a) => a.player_id);
+      const gameIds = (allGames ?? []).map((g) => g.id).filter((id) => id !== game.id);
+      const { data: played } = gameIds.length ? await supabase.from("game_players").select("player_id").in("game_id", gameIds) : { data: [] as { player_id: string }[] };
+      const quarters = new Map<string, number>();
+      for (const r of played ?? []) quarters.set(r.player_id, (quarters.get(r.player_id) ?? 0) + 1);
+      // 직전 출전자가 참석자 목록에 없더라도(출석 미입력) 후보에 넣는다
+      const pool = Array.from(new Set([...attendees, ...prev.map((r) => r.player_id)]));
+      const perTeam = match?.format === "5v5" ? 5 : 6;
+      const rows = rotateLineup(pool, prev, quarters, perTeam, !!match?.opponent);
+      const { error: e2 } = await supabase.from("game_players").insert(rows.map((r) => ({ ...r, game_id: game.id })));
       if (e2) return { error: friendly(e2.message) };
     }
   }

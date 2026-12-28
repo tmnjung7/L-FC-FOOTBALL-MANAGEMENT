@@ -63,6 +63,8 @@
 - 전술판 코트 영역은 `touch-action: none` (스크롤과 드래그 충돌 방지)
 - 쿼터 화면은 `AutoRefresh`(5초, 화면 보일 때·바텀시트 닫혀 있을 때만)로 타이머·스코어·편성을 기기 간 동기화. 타이머 상태는 DB(`games.timer_*`)가 기준, 종료 시각은 절대 시각
 - 모임 삭제는 쿼터가 있어도 가능(확인 창에 쿼터 수 표시, cascade). 기록을 남기려면 "모임 취소"
+- **실수 방지**: 다음 쿼터·경기 종료·쿼터 삭제는 `ConfirmDrawer`(바텀시트)로 한 번 더 묻는다. 브라우저 `confirm()` 사용 금지. 쿼터 화면에서 이 버튼들은 득점 목록 아래 "쿼터가 끝난 뒤에" 칸에 둔다(골 버튼 바로 밑에 두지 않음)
+- **다음 쿼터 편성 초안**: `createGame(copyPrevious)` 는 그대로 복사가 아니라 `lib/lineup-rotation.ts` 의 `rotateLineup` — 직전 쿼터에서 쉰 선수 우선 → 출전 쿼터 적은 순. 남는 선수는 팀·포지션 유지. 편성 화면의 "직전 복사" 버튼은 여전히 그대로 복사
 
 ## 5. 폴더 구조
 ```
@@ -107,7 +109,7 @@ futsal-manager/
    │  └─ actions/            # 서버 액션: attendance, identity, players, matches, games(+setGameTimer), events, feedback, admin-feedback, reports, settings, guests(용병 추가)
    ├─ middleware.ts          # Supabase 세션 쿠키 갱신 (로그인 강제 없음)
    ├─ components/
-   │  ├─ ui/                 # shadcn/ui 컴포넌트 (button, card, input, label, badge, skeleton, sonner, drawer, switch, native-select)
+   │  ├─ ui/                 # shadcn/ui 컴포넌트 (button, card, input, label, badge, skeleton, sonner, drawer, switch, native-select, confirm-drawer)
    │  ├─ layout/             # AppShell, BottomNav, PageHeader, Placeholder
    │  ├─ auth/               # LoginForm, SignOutButton
    │  ├─ home/               # NextMatchCard(+RsvpButtons), RecentResults, MonthLeaders, RatingReminder
