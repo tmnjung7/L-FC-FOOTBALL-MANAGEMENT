@@ -36,7 +36,7 @@ export default async function StatsPage({ searchParams }: Props) {
   const sp = await searchParams;
   const period = resolvePeriod(sp.period, sp.from, sp.to);
   const tab = sp.tab === "table" || sp.tab === "chart" ? sp.tab : "rank";
-  const metric: Metric = METRICS.some((m) => m.key === sp.metric) ? (sp.metric as Metric) : "goals";
+  const metric: Metric = METRICS.some((m) => m.key === sp.metric) ? (sp.metric as Metric) : "points";
   const [data, settings] = await Promise.all([getStats(period), getTeamSettings()]);
   const qs = (patch: Record<string, string>) => {
     const p = new URLSearchParams({ period: period.key, ...(period.from && period.key === "custom" ? { from: period.from } : {}), ...(period.to && period.key === "custom" ? { to: period.to } : {}), tab, metric, ...patch });

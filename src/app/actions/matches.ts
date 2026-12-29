@@ -43,7 +43,7 @@ function revalidateMatch(id?: string) {
 /** 여러 날짜를 한 번에 등록 (한 달치 예약용). scorer 이상 */
 export async function createMatches(dates: string[], input: Omit<MatchInput, "match_date">): Promise<ActionResult> {
   const viewer = await getViewer();
-  if (!viewer.canScore) return { error: "모임 등록은 대표 계정 로그인 후 가능합니다." };
+  if (!viewer.isAdmin) return { error: "모임 등록은 대표(관리자)만 할 수 있습니다." };
   const unique = [...new Set(dates)].filter((d) => DATE_RE.test(d)).sort();
   if (unique.length === 0) return { error: "날짜를 하나 이상 선택해 주세요." };
   if (unique.length > 31) return { error: "한 번에 31개까지만 등록할 수 있습니다." };
@@ -70,7 +70,7 @@ export async function createMatches(dates: string[], input: Omit<MatchInput, "ma
 /** 모임 정보 수정. scorer 이상 */
 export async function updateMatch(id: string, input: MatchInput): Promise<ActionResult> {
   const viewer = await getViewer();
-  if (!viewer.canScore) return { error: "모임 수정은 대표 계정 로그인 후 가능합니다." };
+  if (!viewer.isAdmin) return { error: "모임 수정은 대표(관리자)만 할 수 있습니다." };
   if (!DATE_RE.test(input.match_date)) return { error: "날짜 형식이 올바르지 않습니다." };
   const invalid = validate(input);
   if (invalid) return { error: invalid };
@@ -95,7 +95,7 @@ export async function updateMatch(id: string, input: MatchInput): Promise<Action
 /** 상태 변경: 예정 ↔ 완료 ↔ 취소. scorer 이상 */
 export async function setMatchStatus(id: string, status: MatchStatus): Promise<ActionResult> {
   const viewer = await getViewer();
-  if (!viewer.canScore) return { error: "상태 변경은 대표 계정 로그인 후 가능합니다." };
+  if (status === "done" ? !viewer.canScore : !viewer.isAdmin) return { error: status === "done" ? "경기 종료는 대표 계정 로그인 후 가능합니다." : "모임 취소·되돌리기는 대표(관리자)만 할 수 있습니다." };
   const supabase = await createClient();
   const { error } = await supabase.from("matches").update({ status }).eq("id", id);
   if (error) return { error: friendly(error.message) };
@@ -109,7 +109,7 @@ export async function setMatchStatus(id: string, status: MatchStatus): Promise<A
  */
 export async function deleteMatch(id: string, opts: { redirectTo?: string | null } = {}): Promise<ActionResult> {
   const viewer = await getViewer();
-  if (!viewer.canScore) return { error: "삭제는 대표 계정 로그인 후 가능합니다." };
+  if (!viewer.isAdmin) return { error: "모임 삭제는 대표(관리자)만 할 수 있습니다." };
   const supabase = await createClient();
   const { error } = await supabase.from("matches").delete().eq("id", id);
   if (error) return { error: friendly(error.message) };
@@ -121,7 +121,7 @@ export async function deleteMatch(id: string, opts: { redirectTo?: string | null
 /** 경기 유형 전환: 상대팀 이름을 넣으면 상대팀 경기, null 이면 자체전. scorer 이상 */
 export async function setMatchOpponent(id: string, opponent: string | null): Promise<ActionResult> {
   const viewer = await getViewer();
-  if (!viewer.canScore) return { error: "경기 유형 변경은 대표 계정 로그인 후 가능합니다." };
+  if (!viewer.isAdmin) return { error: "경기 유형 변경은 대표(관리자)만 할 수 있습니다." };
   const name = opponent?.trim() || null;
   if (name && name.length > 40) return { error: "상대팀 이름은 40자 이내로 입력해 주세요." };
   const supabase = await createClient();

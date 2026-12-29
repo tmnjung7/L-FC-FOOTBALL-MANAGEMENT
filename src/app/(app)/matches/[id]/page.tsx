@@ -63,7 +63,7 @@ export default async function MatchDetailPage({ params, searchParams }: Props) {
         description={`${match.start_time ? formatTime(match.start_time) + " · " : ""}${match.venue ?? "장소 미정"}`}
         action={
           <div className="flex items-center gap-1">
-            {viewer.canScore && <MatchActions match={match} gameCount={gameCount} recentVenues={venues} recentOpponents={opponents} />}
+            {viewer.isAdmin && <MatchActions match={match} gameCount={gameCount} recentVenues={venues} recentOpponents={opponents} />}
             <Button asChild variant="ghost" size="icon" aria-label="모임 목록으로">
               <Link href="/matches"><ArrowLeft className="size-5" /></Link>
             </Button>
@@ -76,7 +76,7 @@ export default async function MatchDetailPage({ params, searchParams }: Props) {
             {match.status === "scheduled" && match.match_date < todayISO() ? "기록 없음" : STATUS_LABEL[match.status]}
           </Badge>
           <Badge variant="outline">{match.format}</Badge>
-          {viewer.canScore ? (
+          {viewer.isAdmin ? (
             <MatchTypeButton
               matchId={id}
               opponent={match.opponent}

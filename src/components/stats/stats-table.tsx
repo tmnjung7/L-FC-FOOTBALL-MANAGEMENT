@@ -10,13 +10,13 @@ type Col = { key: keyof PlayerSeasonStatsRow | "points" | "gk"; label: string; f
 
 const COLS: Col[] = [
   { key: "name", label: "선수" },
+  { key: "points", label: "공격P", numeric: true, fmt: (r) => String(r.goals + r.assists) },
+  { key: "goals", label: "골", numeric: true },
+  { key: "assists", label: "도움", numeric: true },
   { key: "matches_played", label: "참석", numeric: true },
   { key: "quarters_played", label: "출전Q", numeric: true },
   { key: "rest_quarters", label: "휴식Q", numeric: true },
   { key: "gk", label: "GK", numeric: true, fmt: (r) => String(r.positions_played?.GK ?? 0) },
-  { key: "goals", label: "골", numeric: true },
-  { key: "assists", label: "도움", numeric: true },
-  { key: "points", label: "공격P", numeric: true, fmt: (r) => String(r.goals + r.assists) },
   { key: "avg_rating", label: "평점", numeric: true, fmt: (r) => (r.avg_rating != null ? Number(r.avg_rating).toFixed(2) : "-") },
   { key: "attendance_rate", label: "출석%", numeric: true, fmt: (r) => (r.attendance_rate != null ? String(Math.round(Number(r.attendance_rate))) : "-") },
   { key: "late_count", label: "지각", numeric: true },
@@ -39,7 +39,7 @@ function val(r: PlayerSeasonStatsRow, key: Col["key"]): number | string | null {
 
 /** 전 선수 × 모든 지표. 열 헤더 탭으로 정렬. 태블릿은 전체 열, 휴대폰은 가로 스크롤 (이름 열 고정) */
 export function StatsTable({ rows }: { rows: PlayerSeasonStatsRow[] }) {
-  const [sort, setSort] = useState<{ key: Col["key"]; dir: "asc" | "desc" }>({ key: "goals", dir: "desc" });
+  const [sort, setSort] = useState<{ key: Col["key"]; dir: "asc" | "desc" }>({ key: "points", dir: "desc" });
 
   const sorted = useMemo(() => {
     const list = [...rows];

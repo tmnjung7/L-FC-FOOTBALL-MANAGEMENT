@@ -339,6 +339,7 @@ export type Database = {
     Functions: {
       is_admin: { Args: Record<string, never>; Returns: boolean };
       is_scorer: { Args: Record<string, never>; Returns: boolean };
+      fn_schema_version: { Args: Record<string, never>; Returns: number };
       default_role_for_email: { Args: { p_email: string }; Returns: string | null };
       current_player_id: { Args: Record<string, never>; Returns: string | null };
       fn_auto_complete_matches: { Args: Record<string, never>; Returns: number };

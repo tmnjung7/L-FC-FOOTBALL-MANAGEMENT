@@ -74,6 +74,15 @@ export const getMissingMigrations = cache(async (): Promise<MigrationStatus[]> =
         return error && /could not find|does not exist|404/i.test(error.message) ? error.message : null;
       },
     },
+    {
+      file: "0009_scorer_scope.sql",
+      label: "기록원 권한 축소(모임 등록·수정·삭제는 대표만)",
+      test: async () => {
+        const { data, error } = await supabase.rpc("fn_schema_version");
+        if (error && /could not find|does not exist|404/i.test(error.message)) return error.message;
+        return error ? null : typeof data === "number" && data < 9 ? `schema version ${data}` : null;
+      },
+    },
   ];
   const results = await Promise.all(
     checks.map(async (c) => {

@@ -59,6 +59,7 @@ export default async function GamePage({ params }: Props) {
       </h3>
       {viewer.canScore ? (
         <LineupEditor
+          canSwitchType={viewer.isAdmin}
           matchId={matchId}
           gameId={gameId}
           attendees={data.attendees}

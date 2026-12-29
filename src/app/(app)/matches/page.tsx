@@ -31,7 +31,7 @@ export default async function MatchesPage() {
         title="경기"
         description={`예정 ${upcoming.length} · 지난 ${past.length}`}
         action={
-          viewer.canScore ? (
+          viewer.isAdmin ? (
             <MatchFormDrawer
               defaultFormat={settings?.default_format ?? "6v6"}
               recentVenues={venues}
@@ -50,12 +50,12 @@ export default async function MatchesPage() {
           <h2 className="text-muted-foreground mb-2 px-1 text-xs font-bold">예정된 모임</h2>
           {upcoming.length === 0 ? (
             <p className="text-muted-foreground bg-card rounded-xl border px-4 py-6 text-center text-sm">
-              예정된 모임이 없습니다.{viewer.canScore ? " 오른쪽 위 '일정 등록'으로 한 달치를 한 번에 넣을 수 있습니다." : ""}
+              예정된 모임이 없습니다.{viewer.isAdmin ? " 오른쪽 위 '일정 등록'으로 한 달치를 한 번에 넣을 수 있습니다." : ""}
             </p>
           ) : (
             <ul className="flex flex-col gap-2">
               {upcoming.map((m) => (
-                <MatchCard key={m.match_id} m={m} canDelete={viewer.canScore} />
+                <MatchCard key={m.match_id} m={m} canDelete={viewer.isAdmin} />
               ))}
             </ul>
           )}

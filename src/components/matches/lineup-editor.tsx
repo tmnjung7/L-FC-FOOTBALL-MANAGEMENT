@@ -23,6 +23,8 @@ type Props = {
   quartersByPlayer: Map<string, number>;
   /** 상대팀 경기: 우리 출전 선수(A)만 편성. 탭 = 출전 ↔ 휴식 */
   external?: boolean;
+  /** 경기 유형 전환 버튼 표시 (대표만) */
+  canSwitchType?: boolean;
 };
 
 type Slot = { team: TeamSide; position: PositionType | null };
@@ -32,7 +34,7 @@ const POS: (PositionType | null)[] = [null, "GK", "FIXO", "ALA", "PIVO"];
  * 편성 편집기. 참석자 칩을 탭하면 휴식 → A → B → 휴식 순으로 바뀐다.
  * 바뀔 때마다 1초 뒤 자동 저장. 팀 목록에서 이름 옆 포지션을 탭하면 포지션이 바뀐다.
  */
-export function LineupEditor({ matchId, gameId, attendees, lineup, perTeam, hasPrevious, quartersByPlayer, external = false }: Props) {
+export function LineupEditor({ matchId, gameId, attendees, lineup, perTeam, hasPrevious, quartersByPlayer, external = false, canSwitchType = false }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [slots, setSlots] = useState<Map<string, Slot>>(() => new Map(lineup.map((l) => [l.player_id, { team: l.team, position: l.position }])));
@@ -148,7 +150,7 @@ export function LineupEditor({ matchId, gameId, attendees, lineup, perTeam, hasP
         {list.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-2">
             <p className="text-muted-foreground text-center text-xs">아래 참석자를 탭해 배정</p>
-            {team === "B" && !external && (
+            {team === "B" && !external && canSwitchType && (
               <MatchTypeButton
                 matchId={matchId}
                 opponent={null}

@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 export type Metric = "goals" | "assists" | "points" | "rating" | "attendance" | "late" | "noshow" | "gk";
 
 export const METRICS: { key: Metric; label: string; unit: string; desc?: string }[] = [
+  { key: "points", label: "공격포인트", unit: "P", desc: "골 + 도움" },
   { key: "goals", label: "득점", unit: "골" },
   { key: "assists", label: "도움", unit: "개" },
-  { key: "points", label: "공격포인트", unit: "P", desc: "골 + 도움" },
   { key: "rating", label: "평점", unit: "점", desc: "평가 3건 이상" },
   { key: "attendance", label: "출석률", unit: "%", desc: "사전통보 제외" },
   { key: "late", label: "지각", unit: "회" },

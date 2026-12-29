@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
+import { signInAsScorer } from "@/app/actions/auth";
 import { cn } from "@/lib/utils";
 
 /** Supabase 계정은 이메일이 필요하므로, 아이디(lfc1)만 입력하면 고정 도메인을 붙인다 */
@@ -20,7 +21,7 @@ function toEmail(id: string) {
 const ACCOUNTS = [
   { id: "lfc1", label: "대표 1", desc: "전체 관리" },
   { id: "lfc2", label: "대표 2", desc: "전체 관리" },
-  { id: "lfc3", label: "기록원", desc: "경기 기록" },
+  { id: "lfc3", label: "기록원", desc: "비밀번호 없음" },
 ] as const;
 const LAST_KEY = "fm:last-login-id";
 
@@ -45,10 +46,21 @@ export function LoginForm({ next }: { next: string }) {
     }
   }, []);
 
+  const isScorer = !custom && loginId === "lfc3";
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setLoading(true);
     setMessage("");
+
+    if (isScorer) {
+      const r = await signInAsScorer();
+      if ("error" in r) { setLoading(false); setMessage(r.error); return; }
+      localStorage.setItem(LAST_KEY, "lfc3");
+      router.replace(next);
+      router.refresh();
+      return;
+    }
 
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithPassword({
@@ -127,6 +139,11 @@ export function LoginForm({ next }: { next: string }) {
         </button>
       </div>
 
+      {isScorer ? (
+        <p className="text-muted-foreground bg-muted rounded-md px-3 py-2 text-sm">
+          기록원은 비밀번호 없이 들어갑니다. 점수판·득점·출석·편성·쿼터만 기록할 수 있고, 모임 등록·수정·삭제는 대표만 합니다.
+        </p>
+      ) : (
       <div className="flex flex-col gap-2">
         <Label htmlFor="password">{selected ? `${selected.label} 비밀번호` : "비밀번호"}</Label>
         <div className="relative">
@@ -153,11 +170,12 @@ export function LoginForm({ next }: { next: string }) {
           </button>
         </div>
       </div>
+      )}
 
       {message && <p className="text-destructive text-sm">{message}</p>}
-      <Button type="submit" size="lg" disabled={loading || !loginId.trim() || !password}>
+      <Button type="submit" size="lg" disabled={loading || !loginId.trim() || (!isScorer && !password)}>
         <LogIn />
-        {loading ? "로그인 중…" : selected ? `${selected.label} 로그인` : "로그인"}
+        {loading ? "로그인 중…" : isScorer ? "기록원으로 들어가기" : selected ? `${selected.label} 로그인` : "로그인"}
       </Button>
       <p className="text-muted-foreground text-center text-xs">
         한 번 로그인하면 이 폰에서는 계속 유지됩니다. 대표가 아니면 뒤로 가서 그대로 쓰시면 됩니다.

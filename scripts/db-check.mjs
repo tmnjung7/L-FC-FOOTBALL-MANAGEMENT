@@ -107,13 +107,29 @@ if (autoRole !== "admin") failed = true;
 await db.exec(`insert into auth.users (id, email) values ('33333333-3333-3333-3333-333333333333', 'lfc3@lfc.team');`);
 console.log("set_user_role:", (await q(`select public.set_user_role('lfc3@lfc.team', 'scorer') as r`))[0].r);
 console.log("app_metadata:", (await q(`select raw_app_meta_data::text as m from auth.users where email='lfc3@lfc.team'`))[0].m);
-await db.exec(`set role authenticated; select set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","app_metadata":{"role":"scorer"}}', false);`);
-console.log("is_scorer():", (await q(`select is_scorer()`))[0], "is_admin():", (await q(`select is_admin()`))[0]);
+// 0009: 모임 자체는 admin 만 만든다
+await db.exec(`set role authenticated; select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","app_metadata":{"role":"admin"}}', false);`);
 await db.exec(`insert into matches (match_date, status) values ('2026-12-25', 'scheduled')`);
-console.log("scorer match insert OK ✔");
-// 0005: 상대팀 경기 — 실점(득점자 없음) 허용, 자체전에서는 불가
 await db.exec(`insert into matches (match_date, status, opponent) values ('2026-12-26', 'done', 'FC 테스트')`);
 const ext = (await q(`select id from matches where opponent='FC 테스트'`))[0].id;
+const sched = (await q(`select id from matches where match_date='2026-12-25'`))[0].id;
+await db.exec(`reset role; set role authenticated; select set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","app_metadata":{"role":"scorer"}}', false);`);
+console.log("is_scorer():", (await q(`select is_scorer()`))[0], "is_admin():", (await q(`select is_admin()`))[0]);
+// 0009: 기록원은 모임 등록·수정·취소·삭제 불가, 경기 종료(done) 만 가능
+try { await db.exec(`insert into matches (match_date) values ('2026-12-27')`); console.log("BAD: scorer match insert allowed"); failed = true; }
+catch (e) { console.log("scorer match insert blocked ✔", e.message.split("\n")[0]); }
+try { await db.exec(`update matches set venue='몰래 바꾼 장소' where id='${sched}'`); console.log("BAD: scorer venue update allowed"); failed = true; }
+catch (e) { console.log("scorer venue update blocked ✔", e.message.split("\n")[0]); }
+try { await db.exec(`update matches set status='cancelled' where id='${sched}'`); console.log("BAD: scorer cancel allowed"); failed = true; }
+catch (e) { console.log("scorer cancel blocked ✔", e.message.split("\n")[0]); }
+await db.exec(`update matches set status='done' where id='${sched}'`);
+const finished = (await q(`select status from matches where id='${sched}'`))[0].status;
+console.log("scorer finish (done):", finished, finished === "done" ? "✔" : "✘"); if (finished !== "done") failed = true;
+const beforeDel = (await q(`select count(*)::int as n from matches`))[0].n;
+await db.exec(`delete from matches where id='${sched}'`);
+const afterDel = (await q(`select count(*)::int as n from matches`))[0].n;
+console.log("scorer delete ignored by RLS:", beforeDel === afterDel ? "✔" : "✘"); if (beforeDel !== afterDel) failed = true;
+// 0005: 상대팀 경기 — 실점(득점자 없음) 허용, 자체전에서는 불가 (기록원이 games/events 는 기록 가능)
 await db.exec(`insert into games (match_id, game_number) values ('${ext}', 1)`);
 const extGame = (await q(`select id from games where match_id='${ext}'`))[0].id;
 await db.exec(`insert into events (game_id, team, scorer_id) values ('${extGame}', 'B', null)`);
@@ -128,7 +144,7 @@ try { await q(`select public.set_user_role('lfc3@lfc.team', 'admin')`); console.
 catch (e) { console.log("set_user_role blocked for app users ✔", e.message.split("\n")[0]); }
 // 로그인 없는 팀원(anon)의 평점/참석응답 권한
 await db.exec(`reset role;`);
-const [me, other, target, match, sched] = await Promise.all([
+const [me, other, target, match, sched2] = await Promise.all([
   q(`select id from players where name='김민준'`), q(`select id from players where name='이서준'`),
   q(`select id from players where name='박도윤'`), q(`select id from matches where status='done' order by match_date desc limit 1`),
   q(`select id from matches where status='scheduled' limit 1`)]);
@@ -140,11 +156,11 @@ try { await db.exec(`insert into ratings (match_id, player_id, rater_id, score) 
 catch (e) { console.log("self-rating blocked ✔", e.message.split("\n")[0]); }
 try { await db.exec(`insert into ratings (match_id, player_id, rater_id, score) values ('${match[0].id}','${other[0].id}','${me[0].id}', 7.3)`); console.log("BAD: 0.3 step allowed"); failed = true; }
 catch (e) { console.log("non-0.5 step blocked ✔", e.message.split("\n")[0]); }
-await db.exec(`insert into attendance (match_id, player_id, rsvp) values ('${sched[0].id}','${me[0].id}','yes') on conflict (match_id, player_id) do update set rsvp = excluded.rsvp`);
+await db.exec(`insert into attendance (match_id, player_id, rsvp) values ('${sched2[0].id}','${me[0].id}','yes') on conflict (match_id, player_id) do update set rsvp = excluded.rsvp`);
 console.log("anon RSVP(yes) on scheduled match OK ✔");
-try { await db.exec(`insert into attendance (match_id, player_id, rsvp, status) values ('${sched[0].id}','${other[0].id}','yes','present')`); console.log("BAD: anon set day status"); failed = true; }
+try { await db.exec(`insert into attendance (match_id, player_id, rsvp, status) values ('${sched2[0].id}','${other[0].id}','yes','present')`); console.log("BAD: anon set day status"); failed = true; }
 catch (e) { console.log("anon day-status blocked ✔", e.message.split("\n")[0]); }
-console.log("rsvp counts:", (await q(`select rsvp_yes_count, rsvp_no_count from v_match_summary where match_id='${sched[0].id}'`))[0]);
+console.log("rsvp counts:", (await q(`select rsvp_yes_count, rsvp_no_count from v_match_summary where match_id='${sched2[0].id}'`))[0]);
 console.log("no_show column:", (await q(`select sum(no_show_count)::int as n from v_player_season_stats`))[0]);
 try { await db.exec(`insert into attendance (match_id, player_id, status) values ('${match[0].id}','${other[0].id}','present') on conflict (match_id, player_id) do update set status = excluded.status`); console.log("BAD: anon wrote attendance on done match"); failed = true; }
 catch (e) { console.log("anon attendance on done match blocked ✔", e.message.split("\n")[0]); }

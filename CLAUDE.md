@@ -6,7 +6,8 @@
 ## 1. 만드는 것
 친구들과 하는 풋살 모임(주로 6대6, 가끔 5대5)의 **팀 기록 관리 + 전술 현황판** PWA(홈 화면에 설치되는 웹앱).
 - 사용자: 팀원 15명(늘어도 20명 미만). **오픈형**: 링크만 있으면 로그인 없이 조회·참석 응답·평점·피드백
-- 대표 계정 3개: lfc1·lfc2 = admin(전부), lfc3 = scorer(경기 중 기록: 모임·쿼터·편성·득점·출석). 아이디+비밀번호 로그인
+- 대표 계정 3개: lfc1·lfc2 = admin(전부), lfc3 = scorer(경기 중 기록: 쿼터·편성·득점·출석·경기 종료. **모임 등록·수정·취소·삭제·유형 전환은 admin 만**, 0009).
+  로그인 화면은 계정 버튼(대표 1·대표 2·기록원) + 비밀번호. **기록원은 비밀번호 없이** 버튼 한 번(`signInAsScorer`: 서버 환경변수 `SCORER_PASSWORD` 로 대신 로그인)
 - 회원 추가·이름/선호 포지션 등록은 admin 이 앱 안에서 직접 (3단계 선수 화면)
 - 기기: 스마트폰 세로 우선, 가끔 태블릿 가로. PC는 고려하지 않음
 - 사용 장면: 경기장 벤치에서 한 손으로 빠르게 입력 / 경기 후 집에서 정리 / 전술 회의 때 태블릿으로 전술판
@@ -44,7 +45,7 @@
 | 전술판 | react-konva **19.0.x** (React 19.1 호환. 19.2+ 는 React 19.2/19.3 필요) | 좌표는 0~1 비율로 저장, 픽셀 변환은 렌더링 때만 |
 | 차트 | Recharts | |
 | PWA | Serwist (`@serwist/next`) | `src/app/sw.ts`, 개발 모드에서는 비활성 |
-| 배포 | Vercel 무료 | 환경변수 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, (선택) `ANTHROPIC_API_KEY` |
+| 배포 | Vercel 무료 | 환경변수 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, (선택) `ANTHROPIC_API_KEY`, (선택) `SCORER_PASSWORD`(기록원 무비밀번호 로그인) |
 | AI 글쓰기 | `@anthropic-ai/sdk` + zod | 보고서 다듬기 전용. 모델 `claude-opus-5-5`, `messages.parse` + `zodOutputFormat`. 키는 서버에서만 |
 | 패키지 매니저 | pnpm | `pnpm dev` / `pnpm build` / `pnpm lint` |
 
@@ -90,6 +91,7 @@ futsal-manager/
 │  ├─ migrations/0006_game_timer.sql   # 공유 타이머: games.timer_running/timer_end_at/timer_remaining_ms
 │  ├─ migrations/0007_guest_players.sql # 용병: players.is_guest
 │  ├─ migrations/0008_auto_complete.sql # 지난 모임 자동 완료: fn_auto_complete_matches (목록·홈·상세·통계 조회 전 호출)
+│  ├─ migrations/0009_scorer_scope.sql  # 기록원 권한 축소(matches 는 admin, scorer 는 status→done 만: 트리거) + fn_schema_version
 │  ├─ seed.sql               # 가상 이름 15명, 모임 8회 × 9쿼터 (truncate 포함 — 운영 후 재실행 금지)
 │  └─ maintenance/cleanup_seed.sql  # 가상 데이터만 삭제 (실제 선수·대표가 만든 모임은 유지)
 ├─ scripts/
@@ -110,7 +112,7 @@ futsal-manager/
    │  │  └─ tactics/         # 전술판 탭: 자유 보드 (TacticsBoard → BoardCanvas(react-konva, ssr:false) + BoardToolbar)
    │  ├─ login/              # 대표 로그인 (탭 없음)
    │  ├─ auth/callback, auth/signout
-   │  └─ actions/            # 서버 액션: attendance, identity, players, matches, games(+setGameTimer), events, feedback, admin-feedback, reports, settings, guests(용병 추가)
+   │  └─ actions/            # 서버 액션: auth(signInAsScorer), attendance, identity, players, matches, games(+setGameTimer), events, feedback, admin-feedback, reports, settings, guests(용병 추가)
    ├─ middleware.ts          # Supabase 세션 쿠키 갱신 (로그인 강제 없음)
    ├─ components/
    │  ├─ ui/                 # shadcn/ui 컴포넌트 (button, card, input, label, badge, skeleton, sonner, drawer, switch, native-select, confirm-drawer)
